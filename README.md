@@ -1,6 +1,6 @@
-# Distribuidora El Dorado — sitio v5 (vista previa local, rama `v5-preview`)
+# Distribuidora El Dorado — sitio v5 (vista previa)
 
-> v5 parte de v4 (selector A, precio por presentación y pedido por WhatsApp). **No está publicado**; no es `eldoradovenecia.com`. Lleva `noindex`.
+Quinta versión del sitio de Distribuidora El Dorado (Venecia de San Carlos). Parte de v4 (selector A, precio por presentación y pedido por WhatsApp). Vista previa en `https://biblioteca.naciceleste.dev/eldoradov5/`. **No es** el dominio de producción (`eldoradovenecia.com`) ni sustituye la vista previa de v4. Lleva `noindex`.
 
 ## Novedades de v5
 - `v5.css` (portada clara y secciones de tienda) y `catalogo/catalogo-v5.css` (catálogo claro). Las clases del carrito no cambian; el carrito usa la clave `eldorado-v5-pedido` para no mezclarse con v4.
