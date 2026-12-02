@@ -1,6 +1,6 @@
 (() => {
   const WA = "https://wa.me/50685660110";
-  const KEY = "eldorado-v4-pedido";
+  const KEY = "eldorado-v5-pedido";
   const MAX = 99;
 
   const $ = (sel, el = document) => el.querySelector(sel);

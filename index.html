@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261126b" />
+  <link rel="stylesheet" href="v5.css?v=20261201c" />
 </head>
-<body class="is-night">
+<body class="is-night v5">
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
   <div class="sky" aria-hidden="true">
@@ -91,109 +92,201 @@
   </header>
 
   <main id="contenido">
-    <section id="inicio" class="hero" data-fx="off" aria-label="Portada">
-      <!-- Portada: presentación de 4 fotos nítidas con zoom lento (Ken Burns).
-           Fotos provisionales en assets/hero/ (fachada, pagos, sacos, entrada): reemplace cada par .webp/.jpg por una foto nueva.
-           El desenfoque con cuadros y el anillo van apagados (data-fx="off").
-           Para probarlos: data-fx="on", o ?fx=on en la dirección. ?fx=static apaga también el zoom. Ver README. -->
-      <div class="hero-bg">
-        <div class="hero-slides">
-        <figure class="hero-slide is-on" data-px="52" data-py="40" data-ox="50" data-oy="42" data-panx="-0.6" data-pany="0.2">
-          <picture>
-            <source srcset="assets/hero/fachada.webp" type="image/webp" />
-            <img src="assets/hero/fachada.jpg" width="1920" height="1440" alt="Fachada de Distribuidora El Dorado en Venecia de San Carlos" fetchpriority="high" decoding="async" />
-          </picture>
-        </figure>
-        <figure class="hero-slide" data-px="50" data-py="50" data-ox="55" data-oy="50" data-panx="0.6" data-pany="-0.2">
-          <picture>
-            <source srcset="assets/hero/pagos.webp" type="image/webp" />
-            <img src="assets/hero/pagos.jpg" width="1600" height="900" alt="Ventanilla de pagos de Distribuidora El Dorado" fetchpriority="low" decoding="async" />
-          </picture>
-        </figure>
-        <figure class="hero-slide" data-px="50" data-py="50" data-ox="45" data-oy="55" data-panx="-0.5" data-pany="-0.3">
-          <picture>
-            <source srcset="assets/hero/sacos.webp" type="image/webp" />
-            <img src="assets/hero/sacos.jpg" width="1600" height="899" alt="Sacos de alimento y estantes dentro del local" fetchpriority="low" decoding="async" />
-          </picture>
-        </figure>
-        <figure class="hero-slide" data-px="50" data-py="50" data-ox="40" data-oy="50" data-panx="0.7" data-pany="0.2">
-          <picture>
-            <source srcset="assets/hero/entrada.webp" type="image/webp" />
-            <img src="assets/hero/entrada.jpg" width="1920" height="1080" alt="Entrada del local con estantes de alimento para mascotas" fetchpriority="low" decoding="async" />
-          </picture>
-        </figure>
-        </div>
-        <canvas class="hero-blur" aria-hidden="true"></canvas>
-        <canvas class="hero-reveal" role="img" aria-label="Fotos del local: fachada, ventanilla de pagos, sacos de alimento y entrada"></canvas>
-        <div class="hero-shade" aria-hidden="true"></div>
-      </div>
-      <div class="hero-ring" aria-hidden="true"></div>
-      <div class="hero-dot" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="hero-text">
-            <h1>Todo para su mascota y sus<br class="hero-br" /> pagos de servicios, en el<br class="hero-br" /> corazón de <span class="accent">Venecia</span>.</h1>
-            <p class="hero-lead">Alimento, accesorios y los pagos del día a día, en un solo mostrador. Llevamos veinte años en Venecia de San Carlos; pase o escríbanos, con gusto le atendemos.</p>
+    <div class="v5-shop">
+    <section id="inicio" class="v5-hero" aria-label="Portada">
+      <div class="v5-hero-inner">
+        <div class="v5-hero-copy">
+          <p class="v5-eyebrow">Distribuidora El Dorado · Venecia de San Carlos</p>
+          <h1>Todo para su mascota y sus pagos de servicios, <span>en el corazón de Venecia</span>.</h1>
+          <p class="v5-lead">Alimento, accesorios y los pagos del día a día, en un solo mostrador. Llevamos veinte años en Venecia de San Carlos; pase o escríbanos, con gusto le atendemos.</p>
+          <div class="v5-hero-actions">
+            <a class="v5-btn v5-btn--navy" href="catalogo/">Ver catálogo</a>
+            <a class="v5-btn v5-btn--wa" href="https://wa.me/50685660110" target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
-          <div class="hero-actions">
-            <a class="btn-wa" href="https://wa.me/50685660110" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-            <a class="btn-hero-alt" href="catalogo/">Ver Catálogo</a>
-          </div>
+          <p class="v5-hero-note"><span class="v5-stars" aria-hidden="true">★★★★★</span> <strong>4,5</strong> en Google (29 reseñas)</p>
         </div>
-        <nav class="hero-cards-wrap" aria-label="Accesos rápidos">
-          <ul class="hero-cards">
-          <li class="hero-card">
-            <button class="hero-card-btn" type="button" aria-expanded="false" aria-controls="panel-catalogo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Catálogo</span><svg class="chev" viewBox="0 0 10 10" width="12" height="12" aria-hidden="true"><path d="M1.5 6.5 5 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="hero-panel" id="panel-catalogo">
-              <ul>
-              <li><a href="catalogo/#perros">Alimento para perros</a></li>
-              <li><a href="catalogo/#gatos">Alimento para gatos</a></li>
-              <li><a href="https://wa.me/50685660110?text=Hola%2C%20buen%20d%C3%ADa.%20Quisiera%20consultar%20por%20alimento%20para%20gallinas%2C%20conejos%20o%20aves%3A" target="_blank" rel="noopener">Gallinas, conejos y aves</a></li>
-              <li><a href="catalogo/">Ver todo el catálogo ›</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="hero-card">
-            <button class="hero-card-btn" type="button" aria-expanded="false" aria-controls="panel-whatsapp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 10h6M9 13.5h4"/></svg><span>WhatsApp</span><svg class="chev" viewBox="0 0 10 10" width="12" height="12" aria-hidden="true"><path d="M1.5 6.5 5 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="hero-panel" id="panel-whatsapp">
-              <ul>
-              <li><a href="https://wa.me/50685660110?text=Hola%2C%20buen%20d%C3%ADa.%20Quisiera%20consultar%20el%20precio%20de%20un%20producto%3A" target="_blank" rel="noopener">Consultar un precio</a></li>
-              <li><a href="https://wa.me/50685660110?text=Hola%2C%20buen%20d%C3%ADa.%20Quiero%20pagar%20un%20servicio.%20El%20n%C3%BAmero%20de%20servicio%20es%3A" target="_blank" rel="noopener">Pagar un servicio</a></li>
-              <li><a href="#contacto">Escribir un mensaje ›</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="hero-card">
-            <button class="hero-card-btn" type="button" aria-expanded="false" aria-controls="panel-llegar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.5-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="11" r="2.2"/></svg><span>Cómo llegar</span><svg class="chev" viewBox="0 0 10 10" width="12" height="12" aria-hidden="true"><path d="M1.5 6.5 5 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="hero-panel" id="panel-llegar">
-              <ul>
-              <li><a href="https://www.google.com/maps/search/?api=1&query=Distribuidora+El+Dorado,+Venecia,+San+Carlos,+Alajuela&query_place_id=ChIJ5d8nbZtioI8RTMhAI1oS3qY" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></li>
-              <li><a href="#mapa">Horario y medios de pago</a></li>
-              <li><a href="tel:+50624721752">Llamar al 2472-1752</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="hero-card">
-            <button class="hero-card-btn" type="button" aria-expanded="false" aria-controls="panel-pagos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.1 1.6-1.5-1.6-1.5 1.6-2.1-1.6L6 20.5z"/><path d="M9.5 8.5h5M9.5 12h5"/></svg><span>Pagos</span><svg class="chev" viewBox="0 0 10 10" width="12" height="12" aria-hidden="true"><path d="M1.5 6.5 5 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="hero-panel" id="panel-pagos">
-              <ul>
-              <li><a href="#como-funciona">Pago de servicios</a></li>
-              <li><a href="#plataformas">Remesas Western Union</a></li>
-              <li><a href="#que-hacemos">Lotería digital JPS</a></li>
-              <li><a href="#plataformas">Bancos y plataformas</a></li>
-              </ul>
-            </div>
-          </li>
-          </ul>
-        </nav>
+        <div class="v5-hero-art">
+          <div class="v5-hero-photo">
+            <picture>
+              <source srcset="assets/hero/fachada.webp" type="image/webp" />
+              <img src="assets/hero/fachada.jpg" width="1920" height="1440" alt="Fachada de Distribuidora El Dorado en Venecia de San Carlos" fetchpriority="high" decoding="async" />
+            </picture>
+          </div>
+          <picture class="v5-hero-mascot">
+            <source srcset="assets/mascota-portada.webp" type="image/webp" />
+            <img src="assets/mascota-portada.png" width="490" height="510" alt="Mascota de El Dorado: 20 años en Venecia" decoding="async" />
+          </picture>
+        </div>
       </div>
-      <div class="hero-dots" role="group" aria-label="Fotos del local">
-        <button type="button" aria-label="Foto 1 de 4: fachada" aria-current="true"></button>
-        <button type="button" aria-label="Foto 2 de 4: ventanilla de pagos" aria-current="false"></button>
-        <button type="button" aria-label="Foto 3 de 4: sacos de alimento" aria-current="false"></button>
-        <button type="button" aria-label="Foto 4 de 4: entrada del local" aria-current="false"></button>
-      </div>
+
+      <ul class="v5-benefits" aria-label="Por qué elegirnos">
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12 6.2 6h19.6L28 12M5.5 12v14h21V12M4 12h24M13 26v-8h6v8"/></svg>
+          <span><b>Recoja en tienda</b>en Venecia de San Carlos</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 4.5 3.4 7 7.6 1-5.5 5.3 1.4 7.6L16 21.8l-6.9 3.6 1.4-7.6L5 12.5l7.6-1z"/></svg>
+          <span><b>Calificación 4,5 en Google</b>29 reseñas de clientes</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8.5A2.5 2.5 0 0 1 7.5 6h12A2.5 2.5 0 0 1 22 8.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 4v-4H7.5A2.5 2.5 0 0 1 5 15.5z"/><path d="M22 11h2.5a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H24v4l-4.5-4H14"/></svg>
+          <span><b>Pedidos por WhatsApp</b>8566-0110</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7.5l4.5 2.5"/></svg>
+          <span><b>Lunes a sábado</b>7 a.&nbsp;m. – 6 p.&nbsp;m.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="16" rx="3"/><path d="M4 13.5h24M9 20h5"/></svg>
+          <span><b>Pague como prefiera</b>Efectivo, SINPE Móvil y tarjetas</span>
+        </li>
+      </ul>
     </section>
+
+    <section id="animales" class="v5-animals" aria-labelledby="animales-title">
+      <div class="v5-head">
+        <h2 id="animales-title">¿Qué está buscando?</h2>
+        <p>Elija a su consentido y le mostramos lo que tenemos para él.</p>
+      </div>
+      <ul class="v5-tiles">
+        <li><a class="v5-tile" href="catalogo/#perros"><span class="v5-tile-img"><picture><source srcset="assets/animales/perros.webp" type="image/webp" /><img src="assets/animales/perros.jpg" width="640" height="640" alt="" loading="lazy" decoding="async" /></picture></span><span class="v5-tile-label">Perros</span><span class="v5-tile-hint">Ver catálogo ›</span></a></li>
+        <li><a class="v5-tile" href="catalogo/#gatos"><span class="v5-tile-img"><picture><source srcset="assets/animales/gatos.webp" type="image/webp" /><img src="assets/animales/gatos.jpg" width="640" height="640" alt="" loading="lazy" decoding="async" /></picture></span><span class="v5-tile-label">Gatos</span><span class="v5-tile-hint">Ver catálogo ›</span></a></li>
+        <li><a class="v5-tile" href="https://wa.me/50685660110?text=Hola%2C%20buen%20d%C3%ADa.%20Quisiera%20consultar%20por%20alimento%20para%20gallinas%20y%20aves%3A" target="_blank" rel="noopener"><span class="v5-tile-img"><picture><source srcset="assets/animales/aves.webp" type="image/webp" /><img src="assets/animales/aves.jpg" width="640" height="640" alt="" loading="lazy" decoding="async" /></picture></span><span class="v5-tile-label">Aves y gallinas</span><span class="v5-tile-hint">Consultar ›</span></a></li>
+        <li><a class="v5-tile" href="https://wa.me/50685660110?text=Hola%2C%20buen%20d%C3%ADa.%20Quisiera%20consultar%20por%20alimento%20para%20peces%3A" target="_blank" rel="noopener"><span class="v5-tile-img"><picture><source srcset="assets/animales/peces.webp" type="image/webp" /><img src="assets/animales/peces.jpg" width="640" height="640" alt="" loading="lazy" decoding="async" /></picture></span><span class="v5-tile-label">Peces</span><span class="v5-tile-hint">Consultar ›</span></a></li>
+        <li><a class="v5-tile" href="https://wa.me/50685660110?text=Hola%2C%20buen%20d%C3%ADa.%20Quisiera%20consultar%20por%20alimento%20para%20conejos%3A" target="_blank" rel="noopener"><span class="v5-tile-img"><picture><source srcset="assets/animales/conejos.webp" type="image/webp" /><img src="assets/animales/conejos.jpg" width="640" height="640" alt="" loading="lazy" decoding="async" /></picture></span><span class="v5-tile-label">Conejos</span><span class="v5-tile-hint">Consultar ›</span></a></li>
+        <li><a class="v5-tile" href="https://wa.me/50685660110?text=Hola%2C%20buen%20d%C3%ADa.%20Quisiera%20consultar%20por%20alimento%20para%20tilapias%3A" target="_blank" rel="noopener"><span class="v5-tile-img"><picture><source srcset="assets/animales/tilapias.webp" type="image/webp" /><img src="assets/animales/tilapias.jpg" width="640" height="640" alt="" loading="lazy" decoding="async" /></picture></span><span class="v5-tile-label">Tilapias</span><span class="v5-tile-hint">Consultar ›</span></a></li>
+      </ul>
+    </section>
+
+    <section id="productos" class="v5-products" aria-labelledby="productos-title">
+      <div class="v5-head v5-head--row">
+        <div>
+          <h2 id="productos-title">Alimento que tenemos en la tienda</h2>
+          <p>Precios del local en Venecia. Vea todas las presentaciones y arme su pedido en el catálogo.</p>
+        </div>
+        <a class="v5-link" href="catalogo/">Ver todo el catálogo ›</a>
+      </div>
+      <ul class="v5-cards">
+        <li class="v5-card">
+          <a class="v5-card-link" href="catalogo/#perros" aria-label="Super Perro Adulto Receta Original: ₡40 000. Ver en el catálogo">
+            <span class="v5-card-photo"><picture><source srcset="assets/catalogo/super-perro-adulto.webp" type="image/webp" /><img src="assets/catalogo/super-perro-adulto.jpg" alt="Super Perro Adulto Receta Original" loading="lazy" decoding="async" /></picture></span>
+            <span class="v5-card-body">
+              <span class="v5-card-cat">Alimento para perros</span>
+              <span class="v5-card-name">Super Perro Adulto Receta Original</span>
+              <span class="v5-card-chips"><span class="v5-chip">Saco 30 kg</span></span>
+              <span class="v5-card-foot">
+                <span class="v5-card-price">₡40 000</span>
+                <span class="v5-card-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="v5-card">
+          <a class="v5-card-link" href="catalogo/#perros" aria-label="Super Perro Cachorro: ₡43 000. Ver en el catálogo">
+            <span class="v5-card-photo"><picture><source srcset="assets/catalogo/super-perro-cachorro.webp" type="image/webp" /><img src="assets/catalogo/super-perro-cachorro.jpg" alt="Super Perro Cachorro" loading="lazy" decoding="async" /></picture></span>
+            <span class="v5-card-body">
+              <span class="v5-card-cat">Alimento para perros</span>
+              <span class="v5-card-name">Super Perro Cachorro</span>
+              <span class="v5-card-chips"><span class="v5-chip">Saco 30 kg</span></span>
+              <span class="v5-card-foot">
+                <span class="v5-card-price">₡43 000</span>
+                <span class="v5-card-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="v5-card">
+          <a class="v5-card-link" href="catalogo/#perros" aria-label="Maxidog Adulto: desde ₡4 000. Ver en el catálogo">
+            <span class="v5-card-photo"><picture><source srcset="assets/catalogo/maxidog-adulto.webp" type="image/webp" /><img src="assets/catalogo/maxidog-adulto.jpg" alt="Maxidog Adulto" loading="lazy" decoding="async" /></picture></span>
+            <span class="v5-card-body">
+              <span class="v5-card-cat">Alimento para perros</span>
+              <span class="v5-card-name">Maxidog Adulto</span>
+              <span class="v5-card-chips"><span class="v5-chip">Bolsa 4 kg</span><span class="v5-chip">Saco 18 kg</span><span class="v5-chip">Saco 30 kg</span></span>
+              <span class="v5-card-foot">
+                <span class="v5-card-price"><small>Desde</small> ₡4 000</span>
+                <span class="v5-card-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="v5-card">
+          <a class="v5-card-link" href="catalogo/#perros" aria-label="Maxidog Cachorro: ₡33 000. Ver en el catálogo">
+            <span class="v5-card-photo"><picture><source srcset="assets/catalogo/maxidog-cachorro.webp" type="image/webp" /><img src="assets/catalogo/maxidog-cachorro.jpg" alt="Maxidog Cachorro" loading="lazy" decoding="async" /></picture></span>
+            <span class="v5-card-body">
+              <span class="v5-card-cat">Alimento para perros</span>
+              <span class="v5-card-name">Maxidog Cachorro</span>
+              <span class="v5-card-chips"><span class="v5-chip">Saco 30 kg</span></span>
+              <span class="v5-card-foot">
+                <span class="v5-card-price">₡33 000</span>
+                <span class="v5-card-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="v5-card">
+          <a class="v5-card-link" href="catalogo/#gatos" aria-label="Maxicat Adulto: ₡45 000. Ver en el catálogo">
+            <span class="v5-card-photo"><picture><source srcset="assets/catalogo/maxicat.webp" type="image/webp" /><img src="assets/catalogo/maxicat.jpg" alt="Maxicat Adulto" loading="lazy" decoding="async" /></picture></span>
+            <span class="v5-card-body">
+              <span class="v5-card-cat">Alimento para gatos</span>
+              <span class="v5-card-name">Maxicat Adulto</span>
+              <span class="v5-card-chips"><span class="v5-chip">Saco 30 kg</span></span>
+              <span class="v5-card-foot">
+                <span class="v5-card-price">₡45 000</span>
+                <span class="v5-card-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="v5-card">
+          <a class="v5-card-link" href="catalogo/#perros" aria-label="Alpo Purina Adulto: ₡30 000. Ver en el catálogo">
+            <span class="v5-card-photo"><picture><source srcset="assets/catalogo/alpo-adulto.webp" type="image/webp" /><img src="assets/catalogo/alpo-adulto.jpg" alt="Alpo Purina Adulto" loading="lazy" decoding="async" /></picture></span>
+            <span class="v5-card-body">
+              <span class="v5-card-cat">Alimento para perros</span>
+              <span class="v5-card-name">Alpo Purina Adulto</span>
+              <span class="v5-card-chips"><span class="v5-chip">Saco 20 kg</span></span>
+              <span class="v5-card-foot">
+                <span class="v5-card-price">₡30 000</span>
+                <span class="v5-card-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="visitenos" class="v5-info" aria-labelledby="info-title">
+      <h2 id="info-title" class="v5-info-title">Venga a visitarnos</h2>
+      <ul class="v5-info-grid">
+        <li class="v5-info-rating">
+          <a href="https://www.google.com/maps/search/?api=1&query=Distribuidora+El+Dorado,+Venecia,+San+Carlos,+Alajuela&query_place_id=ChIJ5d8nbZtioI8RTMhAI1oS3qY" target="_blank" rel="noopener" aria-label="Calificación 4,5 en Google Maps, 29 reseñas. Se abre en otra pestaña">
+            <span class="v5-info-big">4,5</span>
+            <span class="v5-stars" aria-hidden="true">★★★★★</span>
+            <span class="v5-info-small">29 reseñas en Google</span>
+          </a>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-8.5-7.2-8.5-13.6a8.5 8.5 0 0 1 17 0C24.5 20.8 16 28 16 28z"/><circle cx="16" cy="14.5" r="3"/></svg>
+          <p class="v5-info-label">Dirección</p>
+          <p class="v5-info-value">50 m sur de la Iglesia Católica, Venecia, San Carlos</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7.5l4.5 2.5"/></svg>
+          <p class="v5-info-label">Horario</p>
+          <p class="v5-info-value">Lunes a sábado<br />7:00 a.&nbsp;m. – 6:00 p.&nbsp;m.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h4l2 6-3 2a15 15 0 0 0 7 7l2-3 6 2v4a3 3 0 0 1-3 3A20 20 0 0 1 6 8a3 3 0 0 1 3-3z"/></svg>
+          <p class="v5-info-label">Teléfono</p>
+          <p class="v5-info-value"><a href="tel:+50624721752">2472-1752</a></p>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5a11.5 11.5 0 0 0-9.900 17.300L4.5 27.5l5.900-1.500A11.5 11.5 0 1 0 16 4.5z"/><path d="M12 11.5c.5 3.500 3 6.500 7 8l1.500-1.800-2.500-1.200-1 .8c-1.200-.5-2.400-1.700-2.900-2.900l.8-1-1.200-2.500z"/></svg>
+          <p class="v5-info-label">WhatsApp</p>
+          <p class="v5-info-value"><a href="https://wa.me/50685660110" target="_blank" rel="noopener">8566-0110</a></p>
+        </li>
+      </ul>
+    </section>
+    </div>
 
     <section id="que-hacemos" class="section section--day">
       <div class="section-head">
@@ -536,7 +629,6 @@
 
   <script src="script.js?v=20261126b"></script>
   <script src="cielo.js"></script>
-  <script src="hero.js?v=20261126b"></script>
   <script src="mascota.js?v=20261126b"></script>
 </body>
 </html>

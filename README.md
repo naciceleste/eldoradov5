@@ -1,3 +1,16 @@
+# Distribuidora El Dorado — sitio v5 (vista previa local, rama `v5-preview`)
+
+> v5 parte de v4 (selector A, precio por presentación y pedido por WhatsApp). **No está publicado**; no es `eldoradovenecia.com`. Lleva `noindex`.
+
+## Novedades de v5
+- `v5.css` (portada clara y secciones de tienda) y `catalogo/catalogo-v5.css` (catálogo claro). Las clases del carrito no cambian; el carrito usa la clave `eldorado-v5-pedido` para no mezclarse con v4.
+- Portada nueva en `index.html` (`.v5-shop`): portada tranquila con foto de la fachada y la mascota, barra de beneficios, «¿Qué está buscando?» (6 mosaicos, `assets/animales/`), tarjetas de alimento y franja «Venga a visitarnos». `hero.js` ya no se carga en la portada.
+- Mosaicos: Perros y Gatos van al catálogo; Aves y gallinas, Peces, Conejos y Tilapias abren WhatsApp (aún no hay sección en el catálogo).
+- Las fotos de `assets/animales/` son imágenes generadas (no son de AllPet ni de Melo).
+- El catálogo se sincroniza igual que en v4; después de `sync_catalogo.py` y los parches de v4, correr `patch_catalogo_v5.py <carpeta>` (en la carpeta de herramientas, fuera del repo).
+
+---
+
 # Distribuidora El Dorado — sitio v4 (vista previa)
 
 Cuarta versión del sitio de Distribuidora El Dorado (Venecia de San Carlos). Vista previa prevista en

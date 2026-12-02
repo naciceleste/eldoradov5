@@ -1,0 +1,77 @@
+/* El Dorado v5: catálogo claro, tarjetas con foto sobre crema (patrón LAFISE / AllPet).
+   Solo cambia el aspecto; el carrito (pedido.js) usa las mismas clases de siempre. */
+body.v5-cat .catalog { padding-top: calc(var(--nav-h) + 56px + env(safe-area-inset-top, 0px)); width: min(1240px, 100%); }
+body.v5-cat .catalog-head { max-width: 46rem; }
+body.v5-cat .catalog-head h1 { color: var(--v5-ink); }
+body.v5-cat .catalog-head h1 .accent { color: var(--v5-or-d); }
+body.v5-cat .catalog-lead { color: #4a4160; }
+
+/* filtros */
+body.v5-cat .catalog-filters { gap: 10px; }
+body.v5-cat .chip { background: #fff; color: var(--v5-ink); border: 1.5px solid var(--v5-line); padding: .6rem 1.1rem; font-weight: 600; }
+body.v5-cat .chip:hover, body.v5-cat .chip:focus-visible { border-color: var(--v5-or); color: var(--v5-ink); }
+body.v5-cat .chip.is-active { background: var(--v5-ink); border-color: var(--v5-ink); color: #fff; }
+
+/* aviso de otras especies */
+.v5-otros { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; background: var(--v5-bar); border-radius: 22px; padding: 16px 22px; margin: 0 0 28px; color: var(--v5-ink); }
+.v5-otros p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.v5-otros b { font-weight: 600; }
+.v5-otros a { font-weight: 600; text-decoration: none; background: var(--v5-ink); color: #fff; padding: .6rem 1.1rem; border-radius: 999px; white-space: nowrap; }
+.v5-otros a:hover { background: #3a2f55; }
+
+/* cuadrícula y tarjetas */
+body.v5-cat .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+body.v5-cat .product-card {
+  background: #fff; color: var(--v5-ink); border: 0; border-radius: 26px; padding: 12px;
+  box-shadow: 0 2px 0 var(--v5-line), 0 14px 30px rgba(43,34,64,.07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+body.v5-cat .product-card:hover { transform: translateY(-3px); box-shadow: 0 2px 0 var(--v5-line), 0 22px 40px rgba(43,34,64,.12); }
+body.v5-cat .product-photo { background: var(--v5-tile); border-radius: 18px; aspect-ratio: 1 / .86; padding: 8px; }
+body.v5-cat .product-photo img { mix-blend-mode: multiply; }
+body.v5-cat .product-body { padding: 16px 8px 6px; gap: .45rem; }
+body.v5-cat .product-cat { color: var(--v5-muted); font-weight: 600; }
+body.v5-cat .product-body h2 { color: var(--v5-ink); font-size: 1.25rem; }
+body.v5-cat .product-pres { align-self: flex-start; background: var(--v5-bar); color: #4a4455; font-size: .8rem; font-weight: 600; padding: .22rem .7rem; border-radius: 999px; }
+body.v5-cat .product-price { color: var(--v5-ink); font-size: 1.8rem; margin-top: .3rem; }
+body.v5-cat .product-price.is-consult { color: var(--v5-ink); font-size: 1.2rem; }
+body.v5-cat .badge-disponible { background: #DDF3E3; color: #1c6b3a; }
+body.v5-cat .badge-encargo { background: #FFE9C7; color: #8a5200; }
+body.v5-cat .badge-agotado { background: #F9D9D9; color: #8c2f2f; }
+body.v5-cat .product-desc { color: #5b5270; }
+
+/* tabla nutricional */
+body.v5-cat .product-ficha { margin-top: .2rem; border-top: 1px solid var(--v5-line); padding-top: .6rem; }
+body.v5-cat .product-ficha summary { color: var(--v5-ink); }
+body.v5-cat .product-ficha summary:hover, body.v5-cat .product-ficha summary:focus-visible { color: var(--v5-or-d); }
+body.v5-cat .ficha-caption, body.v5-cat .ficha-fuente, body.v5-cat .ficha-pendiente { color: var(--v5-muted); }
+body.v5-cat .ficha-tabla { color: var(--v5-ink); }
+body.v5-cat .ficha-tabla th, body.v5-cat .ficha-tabla td { border-bottom-color: var(--v5-line); }
+body.v5-cat .ficha-tabla thead th { color: var(--v5-or-d); border-bottom-color: var(--v5-or); }
+body.v5-cat .ficha-tabla tbody th { color: var(--v5-ink); }
+
+/* acciones del pedido */
+body.v5-cat .pedido-pres-wrap label { color: var(--v5-muted); }
+body.v5-cat .pedido-pres-sel { background-color: var(--v5-page); border-color: var(--v5-line); }
+body.v5-cat .pedido-cant { border-color: var(--v5-line); background: var(--v5-page); }
+body.v5-cat .pedido-step { color: var(--v5-or-d); }
+body.v5-cat .pedido-step:hover, body.v5-cat .pedido-step:focus-visible { background: #FDE3C4; }
+body.v5-cat .pedido-qty { color: var(--v5-ink); }
+body.v5-cat .btn-pedido { background: var(--v5-or); color: var(--v5-ink); box-shadow: none; }
+body.v5-cat .btn-pedido:hover { background: #ffb04a; box-shadow: none; }
+body.v5-cat .btn-pedido.is-added { background: #DDF3E3; color: #1c6b3a; }
+body.v5-cat .btn-pedido:focus-visible { outline-color: var(--v5-ink); }
+/* «Consultar»: botón secundario con borde, no un bloque verde */
+body.v5-cat .product-body .product-cta .btn-wa {
+  background: transparent !important; color: var(--v5-ink) !important; box-shadow: none; border: 2px solid var(--v5-ink);
+  padding-top: .55rem; padding-bottom: .55rem; font-weight: 600;
+}
+body.v5-cat .product-body .product-cta .btn-wa:hover { background: #25D366 !important; border-color: #25D366; }
+body.v5-cat .catalog-empty { color: var(--v5-muted); }
+body.v5-cat .footer { background: transparent; }
+
+@media (max-width: 600px) {
+  body.v5-cat .catalog { padding-top: calc(var(--nav-h) + 28px + env(safe-area-inset-top, 0px)); }
+  body.v5-cat .catalog-grid { grid-template-columns: 1fr; }
+  .v5-otros { padding: 14px 16px; }
+}

@@ -1,0 +1,178 @@
+/* El Dorado v5 (vista previa): portada clara + secciones de tienda.
+   Se carga después de styles.css. Colores de marca: naranja #F69B21, azul #2B2240, crema #F7EDD9. */
+.v5, .v5-cat {
+  --v5-page: #FBF6EA;
+  --v5-tile: #F3E6CB;
+  --v5-bar: #EFEAE1;
+  --v5-ink: #2B2240;
+  --v5-muted: #6a617a;
+  --v5-line: #E6DBC3;
+  --v5-or: #F69B21;
+  --v5-or-d: #D9800A;
+}
+.v5-shop {
+  position: relative;
+  z-index: 1;
+  background: var(--v5-page);
+  color: var(--v5-ink);
+  border-radius: 0 0 44px 44px;
+  padding-bottom: 72px;
+  overflow: hidden;
+}
+.v5-shop h1, .v5-shop h2, .v5-shop h3 { color: var(--v5-ink); font-family: var(--f-display); }
+.v5-shop ul { list-style: none; margin: 0; padding: 0; }
+.v5-shop a { color: inherit; }
+
+/* botones */
+.v5-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 1.4rem; border-radius: 999px;
+  font: 600 1rem/1 var(--f-body); text-decoration: none; border: 2px solid transparent;
+  transition: transform .15s ease, background .15s ease;
+}
+.v5-btn:hover { transform: translateY(-1px); }
+.v5-btn--navy { background: var(--v5-ink); color: #fff !important; }
+.v5-btn--navy:hover { background: #3a2f55; }
+.v5-btn--wa { background: #fff; color: var(--v5-ink) !important; border-color: var(--v5-ink); }
+.v5-btn--wa:hover { background: #25D366; border-color: #25D366; }
+.v5-shop a:focus-visible, .v5-shop button:focus-visible { outline: 3px solid var(--v5-or); outline-offset: 3px; }
+
+/* portada */
+.v5-hero { padding: calc(var(--nav-h) + 56px + env(safe-area-inset-top, 0px)) 24px 0; max-width: 1240px; margin: 0 auto; }
+.v5-hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.v5-eyebrow { margin: 0 0 14px; font: 600 .82rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--v5-or-d); }
+.v5-hero h1 { margin: 0 0 18px; font-size: clamp(2.2rem, 3.2vw + 1rem, 3.8rem); line-height: 1.04; font-weight: 700; text-wrap: balance; }
+.v5-hero h1 span { color: var(--v5-or-d); }
+.v5-lead { margin: 0 0 26px; max-width: 34rem; font-size: 1.12rem; line-height: 1.55; color: #4a4160; }
+.v5-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.v5-hero-note { margin: 20px 0 0; color: var(--v5-muted); font-size: .98rem; }
+.v5-hero-note strong { color: var(--v5-ink); }
+.v5-stars {
+  letter-spacing: .08em; font-size: 1.05em;
+  background: linear-gradient(90deg, #F0A000 90%, #D9CBB0 90%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.v5-hero-art { position: relative; padding-bottom: 28px; }
+.v5-hero-photo { border-radius: 36px; overflow: hidden; aspect-ratio: 5 / 4; box-shadow: 0 24px 48px rgba(43,34,64,.18); background: var(--v5-tile); }
+.v5-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 40%; display: block; }
+.v5-hero-mascot { position: absolute; left: -34px; bottom: -6px; width: clamp(120px, 14vw, 190px); filter: drop-shadow(0 10px 18px rgba(43,34,64,.25)); }
+.v5-hero-mascot img { width: 100%; height: auto; display: block; }
+
+/* barra de beneficios (estructura de AllPet, con datos propios) */
+.v5-benefits {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  margin: 40px 0 0; background: var(--v5-bar); border-radius: 22px; padding: 18px 8px;
+}
+.v5-benefits li { display: flex; align-items: center; gap: 12px; padding: 4px 18px; border-left: 1px solid #d9d2c4; }
+.v5-benefits li:first-child { border-left: 0; }
+.v5-benefits svg, .v5-info-grid svg { flex: none; width: 32px; height: 32px; fill: none; stroke: #4a4455; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.v5-benefits span { display: block; font-size: .86rem; line-height: 1.3; color: var(--v5-muted); }
+.v5-benefits b { display: block; font-size: .92rem; color: var(--v5-ink); font-weight: 600; }
+
+/* títulos de sección */
+.v5-animals, .v5-products, .v5-info { max-width: 1240px; margin: 0 auto; padding: 72px 24px 0; }
+.v5-head h2 { margin: 0 0 6px; font-size: clamp(1.7rem, 1.6vw + 1.1rem, 2.4rem); font-weight: 700; line-height: 1.12; }
+.v5-head p { margin: 0; line-height: 1.45; color: var(--v5-muted); font-size: 1.05rem; }
+.v5-head--row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.v5-link { font-weight: 600; color: var(--v5-ink); text-decoration: none; border-bottom: 2px solid var(--v5-or); padding-bottom: 2px; }
+.v5-link:hover { color: var(--v5-or-d); }
+
+/* ¿Qué está buscando? (patrón de Melo / AllPet) */
+.v5-shop .v5-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 32px; }
+.v5-tile { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; gap: 2px; }
+.v5-tile-img { display: block; width: 100%; aspect-ratio: 1; border-radius: 28px; overflow: hidden; background: var(--v5-tile); transition: transform .2s ease, box-shadow .2s ease; }
+.v5-tile-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.22); display: block; }
+.v5-tiles li:nth-child(3) img { transform: scale(1.08); }
+.v5-tiles li:nth-child(4) img, .v5-tiles li:nth-child(6) img { transform: scale(1); }
+.v5-tiles li:nth-child(5) img { transform: scale(1.12); }
+.v5-tile:hover .v5-tile-img { transform: translateY(-4px); box-shadow: 0 16px 28px rgba(43,34,64,.14); }
+.v5-tile-label { margin-top: 12px; font: 700 1.1rem/1.15 var(--f-display); color: var(--v5-ink); }
+.v5-tile-hint { font-size: .86rem; color: var(--v5-or-d); font-weight: 600; }
+
+/* tarjetas de producto (patrón LAFISE / AllPet) */
+.v5-shop .v5-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
+.v5-card { background: #fff; border-radius: 26px; box-shadow: 0 2px 0 var(--v5-line), 0 14px 30px rgba(43,34,64,.07); transition: transform .2s ease, box-shadow .2s ease; }
+.v5-card:hover { transform: translateY(-4px); box-shadow: 0 2px 0 var(--v5-line), 0 22px 40px rgba(43,34,64,.13); }
+.v5-card-link { display: flex; flex-direction: column; text-decoration: none; height: 100%; padding: 12px; }
+.v5-card-photo { display: block; border-radius: 18px; background: var(--v5-tile); overflow: hidden; aspect-ratio: 1 / .82; }
+.v5-card-photo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; padding: 6px; }
+.v5-card-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 8px 6px; flex: 1; }
+.v5-card-cat { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--v5-muted); font-weight: 600; }
+.v5-card-name { font: 700 1.2rem/1.2 var(--f-display); color: var(--v5-ink); }
+.v5-card-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.v5-chip { font-size: .76rem; font-weight: 600; padding: .22rem .6rem; border-radius: 999px; background: var(--v5-bar); color: #4a4455; }
+.v5-card-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v5-card-price { font: 700 1.5rem/1 var(--f-display); color: var(--v5-ink); }
+.v5-card-price small { font: 500 .78rem var(--f-body); color: var(--v5-muted); margin-right: 2px; }
+.v5-card-go { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--v5-or); display: grid; place-items: center; transition: transform .2s ease, background .2s ease; }
+.v5-card-go svg { width: 20px; height: 20px; fill: none; stroke: var(--v5-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.v5-card:hover .v5-card-go { transform: translateX(3px); background: #ffb04a; }
+
+/* franja de información (Todo Mascotas / Davivienda) */
+.v5-info-title { margin: 0 0 20px; font-size: clamp(1.7rem, 1.6vw + 1.1rem, 2.4rem); font-weight: 700; }
+.v5-info-grid { display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); background: var(--v5-ink); color: var(--v5-crema, #F7EDD9); border-radius: 28px; padding: 26px 12px; }
+.v5-info-grid li { padding: 4px 24px; border-left: 1px solid rgba(247,237,217,.18); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.v5-info-grid li:first-child { border-left: 0; }
+.v5-info-grid svg { stroke: var(--v5-or); width: 30px; height: 30px; }
+.v5-info-label { margin: 2px 0 0; font: 600 .74rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: rgba(247,237,217,.7); }
+.v5-info-value { margin: 0; font-size: 1rem; line-height: 1.35; color: #fff; }
+.v5-info-value a { text-decoration: none; font: 700 1.25rem var(--f-display); border-bottom: 2px solid var(--v5-or); }
+.v5-info-rating a { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-decoration: none; color: inherit; }
+.v5-info-big { font: 700 3rem/1 var(--f-display); color: #fff; }
+.v5-info-rating .v5-stars { font-size: 1.3rem; background: linear-gradient(90deg, #F0A000 90%, #6a5d85 90%); -webkit-background-clip: text; background-clip: text; }
+.v5-info-small { font-size: .92rem; color: rgba(247,237,217,.82); }
+
+/* tablet / móvil */
+@media (max-width: 1100px) {
+  .v5-benefits { grid-template-columns: repeat(3, 1fr); row-gap: 14px; }
+  .v5-benefits li:nth-child(4) { border-left: 0; }
+  .v5-shop .v5-tiles { grid-template-columns: repeat(3, 1fr); }
+  .v5-shop .v5-cards { grid-template-columns: repeat(2, 1fr); }
+  .v5-info-grid { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
+  .v5-info-grid li:nth-child(4) { border-left: 0; }
+}
+@media (max-width: 860px) {
+  .v5-hero-inner { grid-template-columns: 1fr; gap: 28px; }
+  .v5-hero { padding-top: calc(var(--nav-h) + 24px + env(safe-area-inset-top, 0px)); }
+  .v5-hero-mascot { left: -6px; width: 110px; }
+}
+@media (max-width: 640px) {
+  .v5-shop { border-radius: 0 0 32px 32px; padding-bottom: 48px; }
+  .v5-hero, .v5-animals, .v5-products, .v5-info { padding-left: 16px; padding-right: 16px; }
+  .v5-animals, .v5-products, .v5-info { padding-top: 52px; }
+  .v5-hero-actions .v5-btn { flex: 1 1 100%; }
+  .v5-hero-photo { border-radius: 26px; aspect-ratio: 4 / 3; }
+  .v5-benefits { grid-template-columns: 1fr 1fr; padding: 14px 6px; gap: 12px 0; }
+  .v5-benefits li { border-left: 0 !important; padding: 4px 12px; }
+  .v5-benefits li:last-child { grid-column: 1 / -1; }
+  .v5-benefits svg { width: 28px; height: 28px; }
+  .v5-shop .v5-tiles { gap: 12px; }
+  .v5-tile-img { border-radius: 20px; }
+  .v5-tile-label { font-size: .95rem; margin-top: 8px; }
+  .v5-tile-hint { font-size: .78rem; }
+  .v5-shop .v5-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .v5-card { border-radius: 20px; }
+  .v5-card-link { padding: 8px; }
+  .v5-card-photo { border-radius: 14px; }
+  .v5-card-body { padding: 12px 6px 4px; gap: 6px; }
+  .v5-card-name { font-size: 1rem; }
+  .v5-card-price { font-size: 1.2rem; }
+  .v5-card-go { width: 38px; height: 38px; }
+  .v5-card-cat { font-size: .64rem; }
+  .v5-card-foot { flex-wrap: nowrap; }
+  .v5-card-price small { display: block; margin: 0 0 2px; }
+  .v5-info-grid { grid-template-columns: 1fr 1fr; padding: 20px 4px; }
+  .v5-info-grid li { padding: 4px 16px; border-left: 0 !important; }
+  .v5-info-rating { grid-column: 1 / -1; padding-bottom: 14px; border-bottom: 1px solid rgba(247,237,217,.18); }
+  .v5-info-rating a { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-btn, .v5-tile-img, .v5-card, .v5-card-go { transition: none; }
+}
+
+/* ---- la página del catálogo en v5 ---- */
+body.v5-cat { background: var(--v5-page); color: var(--v5-ink); }
+body.v5-cat .sky, body.v5-cat .cielo-canvas { display: none; }
+body.is-night.v5 .v5-shop h1, body.is-night.v5 .v5-shop h2, body.is-night.v5 .v5-shop h3 { color: var(--v5-ink); }
+body.is-night.v5 .v5-shop .v5-hero h1 span { color: var(--v5-or-d); }
+body.is-night.v5 .v5-shop .v5-info-title { color: var(--v5-ink); }
