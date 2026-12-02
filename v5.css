@@ -170,6 +170,25 @@
   .v5-btn, .v5-tile-img, .v5-card, .v5-card-go { transition: none; }
 }
 
+
+/* franja de pagos / SINPE, subida antes de «¿Qué está buscando?» */
+.v5-shop .cta-wrap {
+  max-width: 1240px;
+  margin: 36px auto 0;
+  padding: 0 24px;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+.v5-shop .cta-bar {
+  max-width: none;
+  box-shadow: 0 14px 32px rgba(43, 34, 64, .16);
+}
+.v5-animals { padding-top: 48px; }
+
+@media (max-width: 760px) {
+  .v5-shop .cta-wrap { margin-top: 28px; padding: 0 16px; }
+  .v5-animals { padding-top: 40px; }
+}
+
 /* ---- la página del catálogo en v5 ---- */
 body.v5-cat { background: var(--v5-page); color: var(--v5-ink); }
 body.v5-cat .sky, body.v5-cat .cielo-canvas { display: none; }
