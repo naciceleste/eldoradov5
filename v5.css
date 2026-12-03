@@ -204,7 +204,7 @@
   font-weight: 700;
   font-size: clamp(2rem, 4vw + .4rem, 3rem);
   line-height: 1.1;
-  color: var(--crema);
+  color: var(--v5-ink);
   text-wrap: balance;
 }
 .v5-sub .lead { margin-top: 16px; }
@@ -217,3 +217,84 @@ body.v5-cat .sky, body.v5-cat .cielo-canvas { display: none; }
 body.is-night.v5 .v5-shop h1, body.is-night.v5 .v5-shop h2, body.is-night.v5 .v5-shop h3 { color: var(--v5-ink); }
 body.is-night.v5 .v5-shop .v5-hero h1 span { color: var(--v5-or-d); }
 body.is-night.v5 .v5-shop .v5-info-title { color: var(--v5-ink); }
+
+/* ---- Opción C: base crema, franjas navy de acento ---- */
+body.is-night.v5,
+body.is-night.v5-cat {
+  background: #F7EDD9;
+  color: var(--v5-ink);
+}
+body.is-night.v5 .sky,
+body.is-night.v5 .cielo-canvas,
+body.is-night.v5-cat .sky,
+body.is-night.v5-cat .cielo-canvas { display: none !important; }
+
+/* textos de las secciones claras (pisan el crema de body.is-night) */
+body.is-night.v5 h2,
+body.is-night.v5 .lead,
+body.is-night.v5-cat h2 { color: var(--v5-ink); }
+body.is-night.v5 .lead { color: #4a4160; }
+body.is-night.v5 .v5-sub .lead { color: #4a4160; }
+
+body.is-night.v5 .v5-shop { background: #FBF6EA; }
+
+/* FAQ y plataforma sobre crema */
+body.is-night.v5 .section--dusk {
+  background: #F7EDD9;
+  color: var(--v5-ink);
+}
+body.is-night.v5 .faq-item {
+  background: #fff;
+  color: var(--v5-ink);
+  box-shadow: 0 8px 24px rgba(43, 34, 64, .08);
+}
+body.is-night.v5 .faq-item p { color: #4a4160; }
+body.is-night.v5 .faq-item a { color: var(--v5-ink); }
+
+/* franja navy: contacto */
+body.is-night.v5 #contacto {
+  background: var(--v5-ink);
+  color: var(--crema);
+  border-radius: 36px;
+  margin: 0 24px 28px;
+  padding-top: 56px;
+  padding-bottom: 64px;
+  min-height: 0;
+  overflow: hidden;
+}
+body.is-night.v5 #contacto h2,
+body.is-night.v5 #contacto .lead,
+body.is-night.v5 #contacto .contact-copy h2,
+body.is-night.v5 #contacto .contact-copy .lead { color: var(--crema); }
+
+/* franja navy: visita + pie (cierra la página con contraste) */
+body.is-night.v5 .visit {
+  background: var(--navy-2);
+  color: #fff;
+  border-radius: 36px 36px 0 0;
+  overflow: hidden;
+}
+body.is-night.v5 .visit h2,
+body.is-night.v5 .visit-title { color: #fff; }
+body.is-night.v5 .visit-lead { color: rgba(255, 255, 255, 0.78); }
+body.is-night.v5 .visit-value { color: #fff; }
+body.is-night.v5 .visit-rating { color: rgba(255, 255, 255, 0.72); }
+body.is-night.v5 .visit-label { color: var(--naranja); }
+body.is-night.v5 .footer {
+  background: var(--navy-2);
+  color: var(--crema);
+}
+/* en el catálogo, sin la franja de visita, el pie se queda en crema */
+body.is-night.v5-cat .footer {
+  background: transparent;
+  color: var(--v5-ink);
+}
+
+@media (max-width: 760px) {
+  body.is-night.v5 #contacto {
+    margin: 0 16px 20px;
+    border-radius: 28px;
+    padding-top: 36px;
+    padding-bottom: 48px;
+  }
+}
