@@ -189,6 +189,28 @@
   .v5-animals { padding-top: 40px; }
 }
 
+
+/* Subpáginas (Qué hacemos, Cómo pagar) */
+.v5-sub {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 32px;
+  min-height: 70vh;
+}
+.v5-sub .section { padding-top: calc(var(--nav-h) + 48px); }
+.v5-sub h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw + .4rem, 3rem);
+  line-height: 1.1;
+  color: var(--crema);
+  text-wrap: balance;
+}
+.v5-sub .lead { margin-top: 16px; }
+.v5-sub .cta-wrap { padding-top: 8px; }
+#hogar, #loteria { scroll-margin-top: calc(var(--nav-h) + 16px); }
+
 /* ---- la página del catálogo en v5 ---- */
 body.v5-cat { background: var(--v5-page); color: var(--v5-ink); }
 body.v5-cat .sky, body.v5-cat .cielo-canvas { display: none; }
