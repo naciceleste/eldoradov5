@@ -1,4 +1,4 @@
-/* El Dorado v4 */
+/* El Dorado v5 (el teléfono del formulario es opcional) */
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -69,11 +69,9 @@
       else el.removeAttribute("aria-describedby");
     };
     mark("nombre", !nombre);
-    mark("telefono", !telefono);
     mark("tipo", !tipo);
     mark("mensaje", !mensaje);
     if (!nombre) missing.push("nombre");
-    if (!telefono) missing.push("teléfono");
     if (!tipo) missing.push("tipo de consulta");
     if (!mensaje) missing.push("mensaje");
     if (missing.length) {
@@ -84,7 +82,7 @@
     }
     formError.hidden = true;
     const text =
-      `Hola, buen día. Mi nombre es ${nombre} y mi teléfono es ${telefono}.\n` +
+      `Hola, buen día. Mi nombre es ${nombre}${telefono ? ` y mi teléfono es ${telefono}` : ""}.\n` +
       `Quisiera consultar sobre: ${tipo}.\n` +
       `Mi consulta: ${mensaje}\n` +
       `Gracias.`;

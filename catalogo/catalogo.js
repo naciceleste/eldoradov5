@@ -1,6 +1,11 @@
+/* Catálogo El Dorado v5: filtros por categoría y enlaces directos.
+   - catalogo/#perros, #gatos, #kilo  -> filtra
+   - catalogo/#maxidog-adulto         -> abre la ficha (pedido.js la selecciona y la resalta)
+   Las presentaciones adicionales de un producto (.is-variante) son filas de datos ocultas;
+   nunca se muestran como fichas aparte. */
 (() => {
   const chips = [...document.querySelectorAll(".chip[data-filter]")];
-  const cards = [...document.querySelectorAll(".product-card")];
+  const cards = [...document.querySelectorAll(".product-card:not(.is-variante)")];
   const catalog = document.querySelector(".catalog");
   const empty = document.querySelector(".catalog-empty");
   if (!chips.length) return;
@@ -13,7 +18,8 @@
     });
     let shown = 0;
     cards.forEach((card) => {
-      const match = value === "todos" || card.dataset.categoria === value;
+      const tags = (card.dataset.tags || "").split("|").filter(Boolean);
+      const match = value === "todos" || card.dataset.categoria === value || tags.includes(value);
       card.hidden = !match;
       if (match) shown += 1;
     });
@@ -25,9 +31,20 @@
     chip.addEventListener("click", () => apply(chip.dataset.filter));
   });
 
-  /* v4: los menús del inicio enlazan a catalogo/#perros y catalogo/#gatos */
-  const porHash = { "#perros": "Alimento para perros", "#gatos": "Alimento para gatos" };
-  const desdeHash = () => apply(porHash[location.hash] || "todos");
+  const porHash = {
+    "#perros": "Alimento para perros",
+    "#gatos": "Alimento para gatos",
+    "#kilo": "Alimento por kilo",
+  };
+  const desdeHash = () => {
+    const h = location.hash.split("/")[0];
+    if (porHash[h]) {
+      apply(porHash[h]);
+      document.querySelector(".catalog-filters")?.scrollIntoView({ block: "start" });
+    } else if (h.length > 1) {
+      apply("todos"); // un enlace a una ficha: se ven todas, pedido.js abre la ficha
+    }
+  };
   window.addEventListener("hashchange", desdeHash);
-  if (porHash[location.hash]) desdeHash();
+  desdeHash();
 })();

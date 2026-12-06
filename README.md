@@ -1,3 +1,45 @@
+# Distribuidora El Dorado — sitio v5 (vista previa, base del sitio oficial)
+
+Vista previa en `https://biblioteca.naciceleste.dev/eldoradov5/`. Lleva `noindex` y **no** es `eldoradovenecia.com`. Prioridad del sitio: **Pagos → Western Union → Catálogo**.
+
+## Páginas
+| Página | Ruta | Título |
+|---|---|---|
+| Inicio | `/` | Pagos de servicios y remesas en Venecia de San Carlos |
+| Pagos | `/pagos/` | Pago de servicios en Venecia de San Carlos |
+| Western Union | `/western-union/` | Western Union en Venecia de San Carlos |
+| Catálogo | `/catalogo/` | Catálogo de alimento para mascotas, incluso por kilo |
+| Nosotros | `/que-hacemos/` (historia en `#historia`) | Nosotros: qué hacemos y nuestra historia |
+| (enlace antiguo) | `/como-pagar/` | redirige a `/pagos/` |
+
+Cada una tiene su propio `<title>` y `meta description`. Todos los enlaces a «Western Union» o «Remesas» van a `/western-union/`.
+
+## Mensajes iniciales de WhatsApp (para contar conversaciones por motivo)
+- Pagos: `Hola, quisiera consultar si puedo pagar [servicio o empresa] con ustedes`
+- Remesas (Western Union): `Hola, quisiera consultar un envío por Western Union`
+- Catálogo: `Hola, quisiera consultar por alimento del catálogo` (las consultas por producto empiezan con `Hola, quisiera consultar por alimento: …`; el pedido y la cotización, con `Hola, quisiera hacer un pedido de alimento…` / `Hola, quisiera una cotización de alimento…`)
+
+## Catálogo y actualización semanal
+Fuente de precios y presentaciones: la hoja **Productos** (Estado = Listo), exportada a `productos.csv`. Una fila por presentación; las filas del mismo producto se agrupan en **una sola ficha** con selector de presentación (peso, precio, descripción, imagen, tabla nutricional y mensaje de WhatsApp cambian juntos).
+
+```bash
+# 1) exportar la pestaña Productos a /workspace/eldorado-catalogo/productos.csv
+python3 /workspace/eldorado-catalogo/sync_catalogo.py --repo /workspace/eldoradov5
+python3 /workspace/eldorado-v4-mockup/tools/patch_catalogo.py --repo /workspace/eldoradov5
+python3 /workspace/eldorado-v5-mockup/tools/patch_catalogo_v5.py /workspace/eldoradov5   # cabecera, fichas únicas, kilo, textos, portada
+python3 /workspace/eldorado-v5-mockup/tools/build_v5_pages.py /workspace/eldoradov5      # solo si cambió algo de las páginas (usa el catálogo para las tarjetas de la portada)
+```
+- Nombres y pesos: el parche escribe «Cachorro» y «30 kg» en el sitio, sin tocar la hoja.
+- Enlaces directos: `catalogo/#maxidog-adulto`, `catalogo/#maxidog-adulto/bolsa-4-kg`, `catalogo/#perros`, `#gatos`, `#kilo`.
+- **Alimento por kilo / marcas por confirmar** (Super Perro y Maxicat por kilo, Balance, NutriSource): viven en `/workspace/eldorado-catalogo/pendientes_v5.json` mientras el equipo no confirme presentaciones y precios. Al confirmar un producto, se agrega a la hoja y se borra de ese archivo. Para ocultarlas: quitar `data-pendientes` del `<body>` del catálogo (o vaciar `tarjetas`).
+- Subtotal estimado: solo aparece en «Mi pedido» cuando **todos** los productos de la lista tienen precio publicado. La lista siempre dice «Disponibilidad por confirmar».
+- Pedido para retirar: «Una vez que confirmemos su pago, guardamos su pedido hasta por 72 horas para que lo retire en la tienda» (solo en esa opción). Cotización: sirve para consultar precios y presentaciones.
+
+## Para publicar con la URL oficial (NO aplicado en la vista previa)
+Cada página lleva un comentario «PARA PUBLICAR» en el `<head>`: quitar `noindex` y agregar `<link rel="canonical" href="https://[URL-OFICIAL]/ruta/">`. Convertir `/como-pagar/` en una redirección 301 del servidor. Dirección para el perfil de Google Business: «50 m sur de la Iglesia Católica, Venecia de San Carlos» (Alajuela, Costa Rica), tel. 2472-1752, WhatsApp 8566-0110, lunes a sábado 7:00 a. m.–6:00 p. m.
+
+---
+
 # Distribuidora El Dorado — sitio v5 (vista previa)
 
 Quinta versión del sitio de Distribuidora El Dorado (Venecia de San Carlos). Parte de v4 (selector A, precio por presentación y pedido por WhatsApp). Vista previa en `https://biblioteca.naciceleste.dev/eldoradov5/`. **No es** el dominio de producción (`eldoradovenecia.com`) ni sustituye la vista previa de v4. Lleva `noindex`.

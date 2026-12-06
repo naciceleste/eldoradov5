@@ -26,47 +26,71 @@
 
   const keyOf = (nombre, pres) => `${nombre}|${pres}`;
 
-  const presentationsOf = (nombre) => {
-    const seen = [];
-    $$(".product-card").forEach((card) => {
-      const n = $("h2", card)?.textContent.trim();
-      const p = $(".product-pres", card)?.textContent.trim();
-      if (n === nombre && p && !seen.includes(p)) seen.push(p);
-    });
-    return seen;
-  };
+  const esPendiente = (card) => card.classList.contains("is-pendiente");
+  const fichas = () => $$(".product-card:not(.is-variante):not(.is-pendiente)");
+
+  const crc = (n) => "₡" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
   /* v4: precio por presentacion */
-  /* Instantánea al cargar, tomada de cada ficha (precio de la hoja).
-     Así, al cambiar el selector no se pierde el monto original de otra talla. */
-  const porPresentacion = {};
-  $$(".product-card").forEach((card) => {
+  /* v5: filas de datos por producto.
+     Cada presentación de la hoja llega como una fila (la primera es la ficha visible; las
+     demás quedan ocultas con .is-variante). Se guarda una instantánea al cargar para que, al
+     elegir otra presentación, la ficha cambie TODO junto: peso, precio, descripción, imagen,
+     tabla nutricional, disponibilidad y el texto de la consulta por WhatsApp. */
+  const datos = {};
+  $$(".product-card:not(.is-pendiente)").forEach((card) => {
     const nombre = $("h2", card)?.textContent.trim();
     const pres = $(".product-pres", card)?.textContent.trim();
     if (!nombre || !pres) return;
     const priceEl = $(".product-price", card);
-    const wa = $("a.btn-wa", card);
-    porPresentacion[nombre] ??= {};
-    porPresentacion[nombre][pres] = {
-      precio: priceEl ? priceEl.textContent.trim() : "",
-      consult: !!(priceEl && priceEl.classList.contains("is-consult")),
-      waHref: wa ? wa.getAttribute("href") : "",
-    };
+    const consult = !!(priceEl && priceEl.classList.contains("is-consult"));
+    const digits = priceEl ? priceEl.textContent.replace(/\D/g, "") : "";
+    const img = $("img", card);
+    const src = $("source", card);
+    const badge = $(".badge", card);
+    datos[nombre] ??= [];
+    datos[nombre].push({
+      pres,
+      presSlug: card.dataset.presSlug || "",
+      precioTxt: priceEl ? priceEl.textContent.trim() : "",
+      precio: !consult && digits ? Number(digits) : null,
+      consult,
+      wa: $("a.btn-wa", card)?.getAttribute("href") || "",
+      desc: $(".product-desc", card)?.innerHTML || "",
+      badgeClass: badge ? badge.className : "",
+      badgeText: badge ? badge.textContent : "",
+      ficha: $(".product-ficha", card)?.innerHTML || "",
+      jpg: img?.getAttribute("src") || "",
+      webp: src?.getAttribute("srcset") || "",
+      alt: img?.getAttribute("alt") || "",
+    });
   });
+  const rowOf = (nombre, pres) => (datos[nombre] || []).find((r) => r.pres === pres);
+  const presentationsOf = (nombre) => (datos[nombre] || []).map((r) => r.pres);
 
   const applyPresentacion = (card, pres) => {
     const nombre = $("h2", card)?.textContent.trim();
-    const data = nombre && porPresentacion[nombre] && porPresentacion[nombre][pres];
-    if (!data) return;
-    const priceEl = $(".product-price", card);
-    if (priceEl && data.precio) {
-      priceEl.textContent = data.precio;
-      priceEl.classList.toggle("is-consult", data.consult);
-    }
-    const presEl = $(".product-pres", card);
-    if (presEl) presEl.textContent = pres;
-    const wa = $("a.btn-wa", card);
-    if (wa && data.waHref) wa.setAttribute("href", data.waHref);
+    const r = nombre && rowOf(nombre, pres);
+    if (!r) return;
+    const set = (sel, fn) => { const el = $(sel, card); if (el) fn(el); };
+    set(".product-pres", (el) => { el.textContent = r.pres; });
+    set(".product-price", (el) => {
+      el.textContent = r.precioTxt;
+      el.classList.toggle("is-consult", r.consult);
+    });
+    set(".product-desc", (el) => { el.innerHTML = r.desc; });
+    set(".badge", (el) => { el.className = r.badgeClass; el.textContent = r.badgeText; });
+    set(".product-ficha", (el) => { el.innerHTML = r.ficha; });
+    set("source", (el) => { if (r.webp) el.setAttribute("srcset", r.webp); });
+    set("img", (el) => {
+      if (r.jpg) el.setAttribute("src", r.jpg);
+      el.setAttribute("alt", r.alt);
+    });
+    set("a.btn-wa", (el) => { if (r.wa) el.setAttribute("href", r.wa); });
+    card.dataset.presSlug = r.presSlug;
+    card.dataset.precio = r.precio == null ? "" : String(r.precio);
+    const sel = $(".pedido-pres-sel", card);
+    if (sel && sel.value !== pres) sel.value = pres;
   };
 
   let items = load();
@@ -83,6 +107,10 @@
   const form = $("#pedido-form");
   const errorEl = $("#pedido-error");
   const toast = $("#pedido-toast");
+  const resumen = $("#pedido-resumen");
+  const subtotalEl = $("#pedido-subtotal");
+  const subtotalMonto = $("#pedido-subtotal-monto");
+  const notaPrecios = $("#pedido-nota-precios");
   if (!fab || !panel) return;
 
   const totalQty = () => items.reduce((s, it) => s + it.qty, 0);
@@ -92,6 +120,21 @@
     countEl.textContent = String(n);
     countEl.hidden = n === 0;
     fab.setAttribute("aria-label", n ? `Mi pedido, ${n} ${n === 1 ? "producto" : "productos"}` : "Mi pedido");
+  };
+
+  /* Subtotal estimado: sólo cuando TODOS los productos de la lista tienen precio publicado. */
+  const renderResumen = () => {
+    if (!resumen) return;
+    resumen.hidden = items.length === 0;
+    if (!items.length) return;
+    const filasLista = items.map((it) => ({ it, r: rowOf(it.nombre, it.presentacion) }));
+    const todos = filasLista.every(({ r }) => r && r.precio != null);
+    subtotalEl.hidden = !todos;
+    notaPrecios.hidden = todos;
+    if (todos) {
+      const total = filasLista.reduce((acc, { it, r }) => acc + r.precio * it.qty, 0);
+      subtotalMonto.textContent = crc(total);
+    }
   };
 
   const renderList = () => {
@@ -106,6 +149,7 @@
         <div class="pedido-item-info">
           <p class="pedido-item-nombre"></p>
           <p class="pedido-item-pres"></p>
+          <p class="pedido-item-precio"></p>
         </div>
         <div class="pedido-item-ops">
           <div class="pedido-cant" role="group" aria-label="Cantidad">
@@ -124,8 +168,12 @@
       }
       $(".pedido-item-nombre", li).textContent = it.nombre;
       $(".pedido-item-pres", li).textContent = it.presentacion;
+      const r = rowOf(it.nombre, it.presentacion);
+      $(".pedido-item-precio", li).textContent =
+        r && r.precio != null ? `${crc(r.precio)} c/u` : "Precio por consultar";
       lista.append(li);
     });
+    renderResumen();
     renderCount();
   };
 
@@ -186,8 +234,8 @@
   const mensaje = (tipo, nombre, telefono, notas) => {
     const intro =
       tipo === "Cotización"
-        ? "Buen día. Quisiera una cotización de lo siguiente, en Distribuidora El Dorado, Venecia de San Carlos."
-        : "Buen día. Quisiera hacer un pedido en Distribuidora El Dorado, Venecia de San Carlos.";
+        ? "Hola, quisiera una cotización de alimento en Distribuidora El Dorado, Venecia de San Carlos."
+        : "Hola, quisiera hacer un pedido de alimento para retirar en Distribuidora El Dorado, Venecia de San Carlos.";
     const lineas = items.map(
       (it) => `• ${it.nombre} — ${it.presentacion} × ${it.qty}`
     );
@@ -207,7 +255,7 @@
   };
 
   const enhanceCards = () => {
-    $$(".product-card").forEach((card) => {
+    fichas().forEach((card) => {
       const nombre = $("h2", card)?.textContent.trim();
       const presEl = $(".product-pres", card);
       const wrap = $(".pedido-pres-wrap", card);
@@ -333,6 +381,27 @@
     window.open(waUrl(texto), "_blank", "noopener");
   });
 
+  /* v5: enlaces directos a una ficha: catalogo/#maxidog-adulto  o  #maxidog-adulto/bolsa-4-kg */
+  let destacadaTimer = 0;
+  const irAFicha = () => {
+    const [slug, presSlug] = decodeURIComponent(location.hash.slice(1)).split("/");
+    if (!slug || ["perros", "gatos", "kilo", "mi-pedido", "pedido"].includes(slug)) return;
+    const card = document.getElementById(slug);
+    if (!card || !card.classList.contains("product-card")) return;
+    card.hidden = false;
+    if (presSlug && !esPendiente(card)) {
+      const nombre = $("h2", card)?.textContent.trim();
+      const r = (datos[nombre] || []).find((x) => x.presSlug === presSlug);
+      if (r) applyPresentacion(card, r.pres);
+    }
+    card.scrollIntoView({ block: "start", behavior: "auto" });
+    card.classList.add("is-destacada");
+    clearTimeout(destacadaTimer);
+    destacadaTimer = setTimeout(() => card.classList.remove("is-destacada"), 2800);
+  };
+  window.addEventListener("hashchange", irAFicha);
+
   enhanceCards();
   renderList();
+  irAFicha();
 })();

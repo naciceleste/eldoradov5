@@ -75,3 +75,52 @@ body.v5-cat .footer { background: transparent; }
   body.v5-cat .catalog-grid { grid-template-columns: 1fr; }
   .v5-otros { padding: 14px 16px; }
 }
+
+
+/* ===== v5 · actualización grande (6 dic): alimento por kilo, fichas únicas, subtotal ===== */
+body.v5-cat .product-card { scroll-margin-top: calc(var(--nav-h) + 24px); }
+body.v5-cat .product-card.is-destacada { box-shadow: 0 0 0 3px var(--v5-or), 0 22px 40px rgba(43,34,64,.14); }
+
+/* bloque «Alimento por kilo» visible desde el inicio */
+.v5-kilo {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap;
+  background: var(--v5-ink); color: #F7EDD9; border-radius: 26px; padding: 22px 26px; margin: 0 0 22px;
+}
+.v5-kilo h2 { margin: 0 0 6px; font: 700 1.5rem/1.15 var(--f-display); color: #fff !important; }
+body.v5-cat .catalog .v5-kilo h2 { color: #fff; }
+.v5-kilo p { margin: 0; max-width: 46rem; line-height: 1.5; color: rgba(247,237,217,.92); }
+.v5-kilo-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.v5-kilo-acciones a { font-weight: 600; text-decoration: none; padding: .7rem 1.2rem; border-radius: 999px; white-space: nowrap; }
+.v5-kilo-ver { background: var(--v5-or); color: var(--v5-ink); }
+.v5-kilo-ver:hover { background: #ffb04a; }
+.v5-kilo-wa { border: 2px solid #F7EDD9; color: #fff; }
+.v5-kilo-wa:hover { background: #25D366; border-color: #25D366; }
+.v5-kilo a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+body.v5-cat .chip--kilo { border-color: var(--v5-or); }
+body.v5-cat .chip--kilo.is-active { border-color: var(--v5-ink); }
+
+/* tarjetas por confirmar (Super Perro y Maxicat por kilo, Balance, NutriSource) */
+body.v5-cat:not([data-pendientes]) .product-card.is-pendiente { display: none; }
+body.v5-cat .product-card.is-pendiente { border: 2px dashed var(--v5-line); box-shadow: none; }
+body.v5-cat .product-photo--pendiente {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  color: #6a5d85; aspect-ratio: 1 / .62; padding: 8px;
+}
+body.v5-cat .product-photo--pendiente svg { width: 64px; height: 64px; }
+body.v5-cat .product-photo--pendiente span { font: 600 .9rem var(--f-body); letter-spacing: .04em; text-transform: uppercase; }
+body.v5-cat .badge-pendiente { background: #FFE9C7; color: #8a5200; }
+
+/* lista «Mi pedido»: precio por unidad, subtotal y disponibilidad */
+.pedido-item-precio { margin: 2px 0 0; font-size: .85rem; font-weight: 600; color: #4a4160; }
+.pedido-resumen { margin: 4px 0 14px; padding: 12px 14px; border-radius: 16px; background: #F3E6CB; color: #2B2240; }
+.pedido-resumen[hidden], .pedido-subtotal[hidden], .pedido-nota-precios[hidden] { display: none; }
+.pedido-subtotal { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 4px; font-size: 1rem; }
+.pedido-subtotal strong { font: 700 1.35rem var(--f-display); }
+.pedido-nota-precios, .pedido-disp { margin: 0; font-size: .88rem; line-height: 1.4; color: #4a4160; }
+.pedido-disp { font-weight: 600; }
+
+@media (max-width: 600px) {
+  .v5-kilo { padding: 18px 18px; border-radius: 22px; }
+  .v5-kilo-acciones { width: 100%; }
+  .v5-kilo-acciones a { flex: 1 1 100%; text-align: center; }
+}
