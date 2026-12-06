@@ -1,6 +1,7 @@
 /* Catálogo El Dorado v5: filtros por categoría y enlaces directos.
-   - catalogo/#perros, #gatos, #kilo  -> filtra
-   - catalogo/#maxidog-adulto         -> abre la ficha (pedido.js la selecciona y la resalta)
+   - catalogo/#perros, #gatos, #granel  -> filtra
+   - catalogo/#kilo sigue funcionando (ancla antigua de «Alimento a granel»)
+   - catalogo/#maxidog-adulto, #maxicat-a-granel/900-g -> abre la ficha
    Las presentaciones adicionales de un producto (.is-variante) son filas de datos ocultas;
    nunca se muestran como fichas aparte. */
 (() => {
@@ -34,13 +35,15 @@
   const porHash = {
     "#perros": "Alimento para perros",
     "#gatos": "Alimento para gatos",
-    "#kilo": "Alimento por kilo",
+    "#granel": "Alimento a granel",
+    "#kilo": "Alimento a granel", // ancla antigua
   };
   const desdeHash = () => {
     const h = location.hash.split("/")[0];
     if (porHash[h]) {
       apply(porHash[h]);
-      document.querySelector(".catalog-filters")?.scrollIntoView({ block: "start" });
+      const dest = document.querySelector("#granel, .v5-granel, .catalog-filters");
+      dest?.scrollIntoView({ block: "start" });
     } else if (h.length > 1) {
       apply("todos"); // un enlace a una ficha: se ven todas, pedido.js abre la ficha
     }

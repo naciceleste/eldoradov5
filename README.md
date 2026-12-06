@@ -8,7 +8,7 @@ Vista previa en `https://biblioteca.naciceleste.dev/eldoradov5/`. Lleva `noindex
 | Inicio | `/` | Pagos de servicios y remesas en Venecia de San Carlos |
 | Pagos | `/pagos/` | Pago de servicios en Venecia de San Carlos |
 | Western Union | `/western-union/` | Western Union en Venecia de San Carlos |
-| Catálogo | `/catalogo/` | Catálogo de alimento para mascotas, incluso por kilo |
+| Catálogo | `/catalogo/` | Catálogo de alimento para mascotas, incluso a granel |
 | Nosotros | `/que-hacemos/` (historia en `#historia`) | Nosotros: qué hacemos y nuestra historia |
 | (enlace antiguo) | `/como-pagar/` | redirige a `/pagos/` |
 
@@ -26,18 +26,18 @@ Fuente de precios y presentaciones: la hoja **Productos** (Estado = Listo), expo
 # 1) exportar la pestaña Productos a /workspace/eldorado-catalogo/productos.csv
 python3 /workspace/eldorado-catalogo/sync_catalogo.py --repo /workspace/eldoradov5
 python3 /workspace/eldorado-v4-mockup/tools/patch_catalogo.py --repo /workspace/eldoradov5
-python3 /workspace/eldorado-v5-mockup/tools/patch_catalogo_v5.py /workspace/eldoradov5   # cabecera, fichas únicas, kilo, textos, portada
+python3 /workspace/eldorado-v5-mockup/tools/patch_catalogo_v5.py /workspace/eldoradov5   # cabecera, fichas únicas, alimento a granel, textos, portada
 python3 /workspace/eldorado-v5-mockup/tools/build_v5_pages.py /workspace/eldoradov5      # solo si cambió algo de las páginas (usa el catálogo para las tarjetas de la portada)
 ```
 - Nombres y pesos: el parche escribe «Cachorro» y «30 kg» en el sitio, sin tocar la hoja.
-- Enlaces directos: `catalogo/#maxidog-adulto`, `catalogo/#maxidog-adulto/bolsa-4-kg`, `catalogo/#perros`, `#gatos`, `#kilo`.
-- **Alimento por kilo y empaque original** (Super Perro y Maxicat por kilo, con precio; Balance y NutriSource, a consultar): viven en `/workspace/eldorado-catalogo/pendientes_v5.json` mientras no estén en la hoja Productos. Al pasar un producto a la hoja (Estado = Listo), bórralo de ese archivo para no duplicarlo.
+- Enlaces directos: `catalogo/#maxidog-adulto`, `catalogo/#maxidog-adulto/bolsa-4-kg`, `catalogo/#perros`, `#gatos`, `#granel` (el ancla antigua `#kilo` y las fichas `#…-por-kilo` siguen funcionando).
+- **Alimento a granel y empaque original** (Super Perro y Maxicat a granel, con precio; Balance y NutriSource, a consultar): viven en `/workspace/eldorado-catalogo/pendientes_v5.json` mientras no estén en la hoja Productos. Al pasar un producto a la hoja (Estado = Listo), bórralo de ese archivo para no duplicarlo.
 - **Disponibilidad:** el parche cambia «Disponible» por «Disponibilidad por confirmar» en todas las fichas.
 - Subtotal estimado: solo aparece en «Mi pedido» cuando **todos** los productos de la lista tienen precio publicado. La lista siempre dice «Disponibilidad por confirmar».
 - Pedido para retirar: «Una vez que confirmemos su pago, guardamos su pedido hasta por 72 horas para que lo retire en la tienda» (solo en esa opción). Cotización: sirve para consultar precios y presentaciones.
 
 ## Para publicar con la URL oficial (NO aplicado en la vista previa)
-Cada página lleva un comentario «PARA PUBLICAR» en el `<head>`: quitar `noindex` y agregar `<link rel="canonical" href="https://[URL-OFICIAL]/ruta/">`. Convertir `/como-pagar/` en una redirección 301 del servidor. Dirección para el perfil de Google Business: «50 m sur de la Iglesia Católica, Venecia de San Carlos» (Alajuela, Costa Rica), tel. 2472-1752, WhatsApp 8566-0110, lunes a sábado 7:00 a. m.–6:00 p. m.
+Cada página (Inicio, Pagos, Western Union, Catálogo) lleva un comentario «PARA PUBLICAR» en el `<head>`: quitar `noindex` y agregar `<link rel="canonical" href="https://[URL-OFICIAL]/ruta/">`. Convertir `/como-pagar/` en una redirección 301 del servidor. Esta URL sigue siendo de revisión: el noindex se mantiene. Cuando se defina el dominio oficial, la URL para el Perfil de Empresa de Google será la de inicio (`https://[URL-OFICIAL]/`). Dirección del perfil: «50 m sur de la Iglesia Católica, Venecia de San Carlos» (Alajuela, Costa Rica), tel. 2472-1752, WhatsApp 8566-0110, lunes a sábado 7:00 a. m.–6:00 p. m.
 
 ---
 

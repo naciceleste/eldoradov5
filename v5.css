@@ -512,3 +512,15 @@ body.is-night.v5 .v5-pg { background: transparent; color: var(--v5-ink); padding
 .pg-rd-nota { font-weight: 500; color: #4a4160; }
 #retiros-depositos { scroll-margin-top: calc(var(--nav-h) + 16px); }
 @media (max-width: 760px) { .pg-rd { grid-template-columns: 1fr; } }
+
+/* Tras quitar la franja de SINPE, el espacio entre beneficios y «¿Qué necesita hacer hoy?» */
+.v5-paths { padding-top: 52px; }
+@media (max-width: 640px) {
+  .v5-paths { padding-top: 40px; }
+}
+
+/* Lista de lo que debe tener a mano para cobrar una remesa (fácil de editar en western-union/) */
+.wu-mano-intro { margin: 0 0 8px !important; font-weight: 600; color: var(--v5-ink) !important; }
+.wu-mano { margin: 0 0 16px; padding: 0 0 0 1.15rem; color: #3a3150; line-height: 1.7; font-size: 1.02rem; }
+.wu-mano li { margin: 0; }
+.wu-table tbody td .wu-mano { max-width: 36rem; }

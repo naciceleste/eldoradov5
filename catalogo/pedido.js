@@ -383,9 +383,15 @@
 
   /* v5: enlaces directos a una ficha: catalogo/#maxidog-adulto  o  #maxidog-adulto/bolsa-4-kg */
   let destacadaTimer = 0;
+  const SLUG_ALIAS = {
+    "super-perro-por-kilo": "super-perro-a-granel",
+    "maxicat-por-kilo": "maxicat-a-granel",
+  };
+  const HASH_FILTRO = ["perros", "gatos", "kilo", "granel", "mi-pedido", "pedido"];
   const irAFicha = () => {
-    const [slug, presSlug] = decodeURIComponent(location.hash.slice(1)).split("/");
-    if (!slug || ["perros", "gatos", "kilo", "mi-pedido", "pedido"].includes(slug)) return;
+    const [rawSlug, presSlug] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const slug = SLUG_ALIAS[rawSlug] || rawSlug;
+    if (!slug || HASH_FILTRO.includes(slug)) return;
     const card = document.getElementById(slug);
     if (!card || !card.classList.contains("product-card")) return;
     card.hidden = false;

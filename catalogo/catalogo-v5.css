@@ -127,3 +127,13 @@ body.v5-cat .badge-pendiente { background: #FFE9C7; color: #8a5200; }
 
 /* Disponibilidad: la hoja puede decir «Disponible»; en el sitio siempre es por confirmar */
 body.v5-cat .badge-confirmar { background: #FFE9C7; color: #8a5200; }
+
+/* Peso exacto de la presentación, junto al precio (900 g · ₡1 700) */
+body.v5-cat .product-con-peso {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px;
+  margin: .35rem 0 0;
+}
+body.v5-cat .product-con-peso .product-pres { margin: 0; }
+body.v5-cat .product-con-peso .product-price { margin: 0; }
+body.v5-cat .chip--granel { border-color: var(--v5-or); }
+body.v5-cat .chip--granel.is-active { border-color: var(--v5-ink); }

@@ -8,8 +8,8 @@
        1) quitar la línea robots noindex de arriba, y
        2) agregar: <link rel="canonical" href="https://[URL-OFICIAL]/catalogo/" />  -->
   <meta name="theme-color" content="#F7EDD9" />
-  <title>Catálogo de alimento para mascotas, incluso por kilo | El Dorado Venecia</title>
-  <meta name="description" content="Alimento para perros y gatos con las presentaciones y los precios del local, incluso por kilo. Arme su pedido para retirar en la tienda, en Venecia de San Carlos." />
+  <title>Catálogo de alimento para mascotas, incluso a granel | El Dorado Venecia</title>
+  <meta name="description" content="Alimento para perros y gatos con las presentaciones y los precios del local, incluso a granel. Arme su pedido para retirar en la tienda, en Venecia de San Carlos." />
   <link rel="icon" href="../assets/mascota.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="../styles.css?v=20261126b" />
   <link rel="stylesheet" href="catalogo.css?v=20261127a" />
   <link rel="stylesheet" href="pedido.css?v=20261129c" />
-  <link rel="stylesheet" href="../v5.css?v=20261206c" />
-  <link rel="stylesheet" href="catalogo-v5.css?v=20261206c" />
+  <link rel="stylesheet" href="../v5.css?v=20261206d" />
+  <link rel="stylesheet" href="catalogo-v5.css?v=20261206d" />
 </head>
 <body class="is-night v5-cat">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -83,20 +83,21 @@
         <h1>Catálogo de <span class="accent">El Dorado</span></h1>
         <p class="catalog-lead">Alimento para su mascota, con el precio y la presentación que manejamos en el local de Venecia. Elija la presentación en cada ficha, arme su lista y envíela por WhatsApp para un pedido o una cotización; con gusto le atendemos.</p>
       </div>
-      <!-- v5-kilo -->
-      <section class="v5-kilo" aria-labelledby="kilo-titulo">
+      <!-- v5-granel -->
+      <section class="v5-kilo v5-granel" id="granel" aria-labelledby="granel-titulo">
+        <span id="kilo" hidden></span>
         <div>
-          <h2 id="kilo-titulo">Alimento por kilo</h2>
-          <p>Super Perro y Maxicat también los tenemos por kilo, para que lleve justo lo que necesita. Balance y NutriSource se venden en su empaque original; consúltenos el precio.</p>
+          <h2 id="granel-titulo">Alimento a granel</h2>
+          <p>Super Perro y Maxicat también los tenemos a granel, para que lleve justo lo que necesita. Balance y NutriSource se venden en su empaque original; consúltenos el precio.</p>
         </div>
         <div class="v5-kilo-acciones">
-          <a class="v5-kilo-ver" href="#kilo">Ver alimento por kilo</a>
-          <a class="v5-kilo-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20por%20kilo" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <a class="v5-kilo-ver" href="#granel">Ver alimento a granel</a>
+          <a class="v5-kilo-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20a%20granel" target="_blank" rel="noopener">Consultar por WhatsApp</a>
         </div>
       </section>
-      <!-- /v5-kilo -->
+      <!-- /v5-granel -->
       <div class="catalog-filters" role="group" aria-label="Filtrar por categoría">
-        <button type="button" class="chip is-active" data-filter="todos" aria-pressed="true">Todos</button> <button type="button" class="chip chip--kilo" data-filter="Alimento por kilo" aria-pressed="false">Alimento por kilo</button> <button type="button" class="chip" data-filter="Alimento para perros" aria-pressed="false">Alimento para perros</button> <button type="button" class="chip" data-filter="Alimento para gatos" aria-pressed="false">Alimento para gatos</button>
+        <button type="button" class="chip is-active" data-filter="todos" aria-pressed="true">Todos</button> <button type="button" class="chip chip--granel chip--kilo" data-filter="Alimento a granel" aria-pressed="false">Alimento a granel</button> <button type="button" class="chip" data-filter="Alimento para perros" aria-pressed="false">Alimento para perros</button> <button type="button" class="chip" data-filter="Alimento para gatos" aria-pressed="false">Alimento para gatos</button>
       </div>
       <div class="v5-otros"><p><b>¿Busca para gallinas, conejos, aves, peces o tilapias?</b> Consúltenos y le decimos qué tenemos.</p><a href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20para%20gallinas%2C%20conejos%2C%20aves%2C%20peces%20o%20tilapias" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
       <div class="catalog-grid">
@@ -110,8 +111,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Super Perro Adulto Receta Original</h2>
-        <p class="product-pres">Saco 30 kg</p>
-        <p class="product-price">₡40 000</p>
+        <div class="product-con-peso"><p class="product-pres">Saco 30 kg</p>
+        <p class="product-price">₡40 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento balanceado para perros adultos, de la línea Super Perro de Central Veterinaria. En El Dorado lo encuentra en saco de 30 kg. Si desea confirmar la ración para su mascota o la disponibilidad, con gusto le atendemos.</p>
         <details class="product-ficha">
@@ -169,8 +170,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Super Perro Cachorro</h2>
-        <p class="product-pres">Saco 30 kg</p>
-        <p class="product-price">₡43 000</p>
+        <div class="product-con-peso"><p class="product-pres">Saco 30 kg</p>
+        <p class="product-price">₡43 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento balanceado para perros cachorros, de la línea Super Perro de Central Veterinaria. En El Dorado lo encuentra en saco de 30 kg. Si desea la ración recomendada para su cachorro, con gusto le atendemos.</p>
         <details class="product-ficha">
@@ -228,8 +229,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Maxidog Adulto</h2>
-        <p class="product-pres">Saco 30 kg</p>
-        <p class="product-price">₡25 000</p>
+        <div class="product-con-peso"><p class="product-pres">Saco 30 kg</p>
+        <p class="product-price">₡25 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento balanceado para perros adultos, de la línea MaxiDog. En El Dorado lo encuentra en saco de 30 kg. Si desea consultar la ración para su mascota, con gusto le atendemos.</p>
         <details class="product-ficha">
@@ -287,8 +288,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Maxidog Cachorro</h2>
-        <p class="product-pres">Saco 30 kg</p>
-        <p class="product-price">₡33 000</p>
+        <div class="product-con-peso"><p class="product-pres">Saco 30 kg</p>
+        <p class="product-price">₡33 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento balanceado para perros cachorros, de la línea MaxiDog. En El Dorado lo encuentra en saco de 30 kg. Si desea la ración recomendada para su cachorro, con gusto le atendemos.</p>
         <details class="product-ficha">
@@ -346,8 +347,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Maxidog Adulto</h2>
-        <p class="product-pres">Saco 18 kg</p>
-        <p class="product-price">₡15 000</p>
+        <div class="product-con-peso"><p class="product-pres">Saco 18 kg</p>
+        <p class="product-price">₡15 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento balanceado para perros adultos, de la línea MaxiDog. En El Dorado lo encuentra en saco de 18 kg. Si desea consultar la ración para su mascota, con gusto le atendemos.</p>
         <details class="product-ficha">
@@ -405,8 +406,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Maxidog Adulto</h2>
-        <p class="product-pres">Bolsa 4 kg</p>
-        <p class="product-price">₡4 000</p>
+        <div class="product-con-peso"><p class="product-pres">Bolsa 4 kg</p>
+        <p class="product-price">₡4 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento balanceado para perros adultos, de la línea MaxiDog. En El Dorado lo encuentra en bolsa de 4 kg. Si desea consultar la ración para su mascota, con gusto le atendemos.</p>
         <details class="product-ficha">
@@ -464,8 +465,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para gatos</p>
         <h2>Maxicat Adulto</h2>
-        <p class="product-pres">Saco 30 kg</p>
-        <p class="product-price">₡45 000</p>
+        <div class="product-con-peso"><p class="product-pres">Saco 30 kg</p>
+        <p class="product-price">₡45 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento balanceado para gatitos y gatos adultos, de la línea Maxi Cat. En El Dorado lo encuentra en saco de 30 kg. Si desea consultar la ración para su gato, con gusto le atendemos.</p>
         <details class="product-ficha">
@@ -524,8 +525,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Alpo Purina Adulto</h2>
-        <p class="product-pres">Saco 20 kg</p>
-        <p class="product-price">₡30 000</p>
+        <div class="product-con-peso"><p class="product-pres">Saco 20 kg</p>
+        <p class="product-price">₡30 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">PURINA® ALPO® Adultos Todos los Tamaños es el alimento de Purina para perros adultos de todas las razas. En El Dorado lo ofrecemos en saco de 20 kg. Si desea la tabla de alimentación o consultar por su mascota, con gusto le atendemos.</p>
         <details class="product-ficha">
@@ -574,20 +575,20 @@
       </div>
     </article>
 <!-- v5-pendientes -->
-    <article class="product-card reveal" id="super-perro-por-kilo" data-categoria="Alimento por kilo" data-tags="Alimento para perros" data-marca="Super Perro" data-formato="por kilo" data-slug="super-perro-por-kilo" data-pres-slug="1-kg" data-precio="1400">
+    <article class="product-card reveal" id="super-perro-a-granel" data-categoria="Alimento a granel" data-tags="Alimento para perros" data-marca="Super Perro" data-formato="a granel" data-slug="super-perro-a-granel" data-pres-slug="1-kg" data-precio="1400">
       <div class="product-photo">
         <picture>
           <source srcset="../assets/catalogo/super-perro-adulto.webp" type="image/webp" />
-          <img src="../assets/catalogo/super-perro-adulto.jpg" alt="Super Perro por kilo — 1 kg" loading="lazy" decoding="async" />
+          <img src="../assets/catalogo/super-perro-adulto.jpg" alt="Super Perro a granel — 1 kg" loading="lazy" decoding="async" />
         </picture>
       </div>
       <div class="product-body">
-        <p class="product-cat">Alimento por kilo</p>
-        <h2>Super Perro por kilo</h2>
-        <p class="product-pres">1 kg</p>
-        <p class="product-price">₡1 400</p>
+        <p class="product-cat">Alimento a granel</p>
+        <h2>Super Perro a granel</h2>
+        <div class="product-con-peso"><p class="product-pres">1 kg</p>
+        <p class="product-price">₡1 400</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
-        <p class="product-desc">Alimento Super Perro por kilo. En El Dorado lo encuentra en presentación de 1 kg.</p>
+        <p class="product-desc">Alimento Super Perro a granel. En El Dorado lo encuentra en presentación de 1 kg.</p>
         <!-- pedido-cta -->
         <div class="product-cta">
         <div class="pedido-acciones">
@@ -606,26 +607,26 @@
             <button type="button" class="btn-pedido">Agregar al pedido</button>
           </div>
         </div>
-        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20por%20kilo%3A%20Super%20Perro%20%281%20kg%29" target="_blank" rel="noopener">Consultar</a>
+        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20a%20granel%3A%20Super%20Perro%20%281%20kg%29" target="_blank" rel="noopener">Consultar</a>
         </div>
         <!-- /pedido-cta -->
 
       </div>
     </article>
-    <article class="product-card is-variante" data-categoria="Alimento por kilo" data-tags="Alimento para perros" data-marca="Super Perro" data-formato="por kilo" data-slug="super-perro-por-kilo" data-pres-slug="2-kg" data-precio="2800" data-variante="true" hidden>
+    <article class="product-card is-variante" data-categoria="Alimento a granel" data-tags="Alimento para perros" data-marca="Super Perro" data-formato="a granel" data-slug="super-perro-a-granel" data-pres-slug="2-kg" data-precio="2800" data-variante="true" hidden>
       <div class="product-photo">
         <picture>
           <source srcset="../assets/catalogo/super-perro-adulto.webp" type="image/webp" />
-          <img src="../assets/catalogo/super-perro-adulto.jpg" alt="Super Perro por kilo — 2 kg" loading="lazy" decoding="async" />
+          <img src="../assets/catalogo/super-perro-adulto.jpg" alt="Super Perro a granel — 2 kg" loading="lazy" decoding="async" />
         </picture>
       </div>
       <div class="product-body">
-        <p class="product-cat">Alimento por kilo</p>
-        <h2>Super Perro por kilo</h2>
-        <p class="product-pres">2 kg</p>
-        <p class="product-price">₡2 800</p>
+        <p class="product-cat">Alimento a granel</p>
+        <h2>Super Perro a granel</h2>
+        <div class="product-con-peso"><p class="product-pres">2 kg</p>
+        <p class="product-price">₡2 800</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
-        <p class="product-desc">Alimento Super Perro por kilo. En El Dorado lo encuentra en presentación de 2 kg.</p>
+        <p class="product-desc">Alimento Super Perro a granel. En El Dorado lo encuentra en presentación de 2 kg.</p>
         <!-- pedido-cta -->
         <div class="product-cta">
         <div class="pedido-acciones">
@@ -644,26 +645,26 @@
             <button type="button" class="btn-pedido">Agregar al pedido</button>
           </div>
         </div>
-        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20por%20kilo%3A%20Super%20Perro%20%282%20kg%29" target="_blank" rel="noopener">Consultar</a>
+        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20a%20granel%3A%20Super%20Perro%20%282%20kg%29" target="_blank" rel="noopener">Consultar</a>
         </div>
         <!-- /pedido-cta -->
 
       </div>
     </article>
-    <article class="product-card is-variante" data-categoria="Alimento por kilo" data-tags="Alimento para perros" data-marca="Super Perro" data-formato="por kilo" data-slug="super-perro-por-kilo" data-pres-slug="5-kg" data-precio="7000" data-variante="true" hidden>
+    <article class="product-card is-variante" data-categoria="Alimento a granel" data-tags="Alimento para perros" data-marca="Super Perro" data-formato="a granel" data-slug="super-perro-a-granel" data-pres-slug="5-kg" data-precio="7000" data-variante="true" hidden>
       <div class="product-photo">
         <picture>
           <source srcset="../assets/catalogo/super-perro-adulto.webp" type="image/webp" />
-          <img src="../assets/catalogo/super-perro-adulto.jpg" alt="Super Perro por kilo — 5 kg" loading="lazy" decoding="async" />
+          <img src="../assets/catalogo/super-perro-adulto.jpg" alt="Super Perro a granel — 5 kg" loading="lazy" decoding="async" />
         </picture>
       </div>
       <div class="product-body">
-        <p class="product-cat">Alimento por kilo</p>
-        <h2>Super Perro por kilo</h2>
-        <p class="product-pres">5 kg</p>
-        <p class="product-price">₡7 000</p>
+        <p class="product-cat">Alimento a granel</p>
+        <h2>Super Perro a granel</h2>
+        <div class="product-con-peso"><p class="product-pres">5 kg</p>
+        <p class="product-price">₡7 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
-        <p class="product-desc">Alimento Super Perro por kilo. En El Dorado lo encuentra en presentación de 5 kg.</p>
+        <p class="product-desc">Alimento Super Perro a granel. En El Dorado lo encuentra en presentación de 5 kg.</p>
         <!-- pedido-cta -->
         <div class="product-cta">
         <div class="pedido-acciones">
@@ -682,26 +683,26 @@
             <button type="button" class="btn-pedido">Agregar al pedido</button>
           </div>
         </div>
-        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20por%20kilo%3A%20Super%20Perro%20%285%20kg%29" target="_blank" rel="noopener">Consultar</a>
+        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20a%20granel%3A%20Super%20Perro%20%285%20kg%29" target="_blank" rel="noopener">Consultar</a>
         </div>
         <!-- /pedido-cta -->
 
       </div>
     </article>
-    <article class="product-card reveal" id="maxicat-por-kilo" data-categoria="Alimento por kilo" data-tags="Alimento para gatos" data-marca="Maxicat" data-formato="por kilo" data-slug="maxicat-por-kilo" data-pres-slug="900-g" data-precio="1700">
+    <article class="product-card reveal" id="maxicat-a-granel" data-categoria="Alimento a granel" data-tags="Alimento para gatos" data-marca="Maxicat" data-formato="a granel" data-slug="maxicat-a-granel" data-pres-slug="900-g" data-precio="1700">
       <div class="product-photo">
         <picture>
           <source srcset="../assets/catalogo/maxicat.webp" type="image/webp" />
-          <img src="../assets/catalogo/maxicat.jpg" alt="Maxicat por kilo — 900 g" loading="lazy" decoding="async" />
+          <img src="../assets/catalogo/maxicat.jpg" alt="Maxicat a granel — 900 g" loading="lazy" decoding="async" />
         </picture>
       </div>
       <div class="product-body">
-        <p class="product-cat">Alimento por kilo</p>
-        <h2>Maxicat por kilo</h2>
-        <p class="product-pres">900 g</p>
-        <p class="product-price">₡1 700</p>
+        <p class="product-cat">Alimento a granel</p>
+        <h2>Maxicat a granel</h2>
+        <div class="product-con-peso"><p class="product-pres">900 g</p>
+        <p class="product-price">₡1 700</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
-        <p class="product-desc">Alimento Maxicat por kilo. En El Dorado lo encuentra en presentación de 900 g.</p>
+        <p class="product-desc">Alimento Maxicat a granel. En El Dorado lo encuentra en presentación de 900 g.</p>
         <!-- pedido-cta -->
         <div class="product-cta">
         <div class="pedido-acciones">
@@ -720,26 +721,26 @@
             <button type="button" class="btn-pedido">Agregar al pedido</button>
           </div>
         </div>
-        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20por%20kilo%3A%20Maxicat%20%28900%20g%29" target="_blank" rel="noopener">Consultar</a>
+        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20a%20granel%3A%20Maxicat%20%28900%20g%29" target="_blank" rel="noopener">Consultar</a>
         </div>
         <!-- /pedido-cta -->
 
       </div>
     </article>
-    <article class="product-card is-variante" data-categoria="Alimento por kilo" data-tags="Alimento para gatos" data-marca="Maxicat" data-formato="por kilo" data-slug="maxicat-por-kilo" data-pres-slug="2-kg" data-precio="3000" data-variante="true" hidden>
+    <article class="product-card is-variante" data-categoria="Alimento a granel" data-tags="Alimento para gatos" data-marca="Maxicat" data-formato="a granel" data-slug="maxicat-a-granel" data-pres-slug="2-kg" data-precio="3000" data-variante="true" hidden>
       <div class="product-photo">
         <picture>
           <source srcset="../assets/catalogo/maxicat.webp" type="image/webp" />
-          <img src="../assets/catalogo/maxicat.jpg" alt="Maxicat por kilo — 2 kg" loading="lazy" decoding="async" />
+          <img src="../assets/catalogo/maxicat.jpg" alt="Maxicat a granel — 2 kg" loading="lazy" decoding="async" />
         </picture>
       </div>
       <div class="product-body">
-        <p class="product-cat">Alimento por kilo</p>
-        <h2>Maxicat por kilo</h2>
-        <p class="product-pres">2 kg</p>
-        <p class="product-price">₡3 000</p>
+        <p class="product-cat">Alimento a granel</p>
+        <h2>Maxicat a granel</h2>
+        <div class="product-con-peso"><p class="product-pres">2 kg</p>
+        <p class="product-price">₡3 000</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
-        <p class="product-desc">Alimento Maxicat por kilo. En El Dorado lo encuentra en presentación de 2 kg.</p>
+        <p class="product-desc">Alimento Maxicat a granel. En El Dorado lo encuentra en presentación de 2 kg.</p>
         <!-- pedido-cta -->
         <div class="product-cta">
         <div class="pedido-acciones">
@@ -758,7 +759,7 @@
             <button type="button" class="btn-pedido">Agregar al pedido</button>
           </div>
         </div>
-        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20por%20kilo%3A%20Maxicat%20%282%20kg%29" target="_blank" rel="noopener">Consultar</a>
+        <a class="btn-wa" href="https://wa.me/50685660110?text=Hola%2C%20quisiera%20consultar%20por%20alimento%20a%20granel%3A%20Maxicat%20%282%20kg%29" target="_blank" rel="noopener">Consultar</a>
         </div>
         <!-- /pedido-cta -->
 
@@ -774,8 +775,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Balance Perros</h2>
-        <p class="product-pres">2 kg</p>
-        <p class="product-price is-consult">Consultar precio</p>
+        <div class="product-con-peso"><p class="product-pres">2 kg</p>
+        <p class="product-price is-consult">Consultar precio</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento Balance para perros, en su empaque original de 2 kg. Consúltenos el precio.</p>
         <!-- pedido-cta -->
@@ -812,8 +813,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Balance Perros</h2>
-        <p class="product-pres">9 kg</p>
-        <p class="product-price is-consult">Consultar precio</p>
+        <div class="product-con-peso"><p class="product-pres">9 kg</p>
+        <p class="product-price is-consult">Consultar precio</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento Balance para perros, en su empaque original de 9 kg. Consúltenos el precio.</p>
         <!-- pedido-cta -->
@@ -850,8 +851,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para perros</p>
         <h2>Balance Perros</h2>
-        <p class="product-pres">14,97 kg</p>
-        <p class="product-price is-consult">Consultar precio</p>
+        <div class="product-con-peso"><p class="product-pres">14,97 kg</p>
+        <p class="product-price is-consult">Consultar precio</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento Balance para perros, en su empaque original de 14,97 kg. Consúltenos el precio.</p>
         <!-- pedido-cta -->
@@ -888,8 +889,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para gatos</p>
         <h2>Balance Gatos</h2>
-        <p class="product-pres">2 kg</p>
-        <p class="product-price is-consult">Consultar precio</p>
+        <div class="product-con-peso"><p class="product-pres">2 kg</p>
+        <p class="product-price is-consult">Consultar precio</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento Balance para gatos, en su empaque original de 2 kg. Consúltenos el precio.</p>
         <!-- pedido-cta -->
@@ -926,8 +927,8 @@
       <div class="product-body">
         <p class="product-cat">Alimento para mascotas</p>
         <h2>NutriSource</h2>
-        <p class="product-pres">1,8 kg</p>
-        <p class="product-price is-consult">Consultar precio</p>
+        <div class="product-con-peso"><p class="product-pres">1,8 kg</p>
+        <p class="product-price is-consult">Consultar precio</p></div>
         <span class="badge badge-confirmar">Disponibilidad por confirmar</span>
         <p class="product-desc">Alimento NutriSource en su empaque original de 1,8 kg. Consúltenos el precio.</p>
         <!-- pedido-cta -->
@@ -1029,9 +1030,9 @@
     <p>© 2026 Distribuidora El Dorado · Venecia de San Carlos</p>
   </footer>
 
-  <script src="../script.js?v=20261206c"></script>
+  <script src="../script.js?v=20261206d"></script>
   <script src="../cielo.js"></script>
-  <script src="catalogo.js?v=20261206c"></script>
-  <script src="pedido.js?v=20261206c"></script>
+  <script src="catalogo.js?v=20261206d"></script>
+  <script src="pedido.js?v=20261206d"></script>
 </body>
 </html>
