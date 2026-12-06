@@ -502,3 +502,13 @@ body.is-night.v5 .v5-pg { background: transparent; color: var(--v5-ink); padding
 .v5-where > span { min-width: 0; }
 .v5-hero-actions .v5-btn--line { flex: 1 1 auto; max-width: none; white-space: nowrap; }
 @media (max-width: 640px) { .v5-hero-actions .v5-btn--line { flex: 1 1 100%; } }
+
+/* Retiros y depósitos (página de Pagos) */
+.pg-rd { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 0 0 18px; }
+.pg-rd-card { background: #fff; border-radius: 20px; padding: 22px 24px; }
+.pg-rd-card h3 { margin: 0 0 8px; font-size: 1.25rem; }
+.pg-rd-card p { margin: 0 0 10px; color: #4a4160; line-height: 1.5; }
+.pg-rd-card ul { margin: 0; padding: 0 0 0 1.15rem; color: var(--v5-ink); line-height: 1.7; font-weight: 600; }
+.pg-rd-nota { font-weight: 500; color: #4a4160; }
+#retiros-depositos { scroll-margin-top: calc(var(--nav-h) + 16px); }
+@media (max-width: 760px) { .pg-rd { grid-template-columns: 1fr; } }

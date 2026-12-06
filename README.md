@@ -31,7 +31,8 @@ python3 /workspace/eldorado-v5-mockup/tools/build_v5_pages.py /workspace/eldorad
 ```
 - Nombres y pesos: el parche escribe «Cachorro» y «30 kg» en el sitio, sin tocar la hoja.
 - Enlaces directos: `catalogo/#maxidog-adulto`, `catalogo/#maxidog-adulto/bolsa-4-kg`, `catalogo/#perros`, `#gatos`, `#kilo`.
-- **Alimento por kilo / marcas por confirmar** (Super Perro y Maxicat por kilo, Balance, NutriSource): viven en `/workspace/eldorado-catalogo/pendientes_v5.json` mientras el equipo no confirme presentaciones y precios. Al confirmar un producto, se agrega a la hoja y se borra de ese archivo. Para ocultarlas: quitar `data-pendientes` del `<body>` del catálogo (o vaciar `tarjetas`).
+- **Alimento por kilo y empaque original** (Super Perro y Maxicat por kilo, con precio; Balance y NutriSource, a consultar): viven en `/workspace/eldorado-catalogo/pendientes_v5.json` mientras no estén en la hoja Productos. Al pasar un producto a la hoja (Estado = Listo), bórralo de ese archivo para no duplicarlo.
+- **Disponibilidad:** el parche cambia «Disponible» por «Disponibilidad por confirmar» en todas las fichas.
 - Subtotal estimado: solo aparece en «Mi pedido» cuando **todos** los productos de la lista tienen precio publicado. La lista siempre dice «Disponibilidad por confirmar».
 - Pedido para retirar: «Una vez que confirmemos su pago, guardamos su pedido hasta por 72 horas para que lo retire en la tienda» (solo en esa opción). Cotización: sirve para consultar precios y presentaciones.
 

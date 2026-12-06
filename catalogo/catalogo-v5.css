@@ -124,3 +124,6 @@ body.v5-cat .badge-pendiente { background: #FFE9C7; color: #8a5200; }
   .v5-kilo-acciones { width: 100%; }
   .v5-kilo-acciones a { flex: 1 1 100%; text-align: center; }
 }
+
+/* Disponibilidad: la hoja puede decir «Disponible»; en el sitio siempre es por confirmar */
+body.v5-cat .badge-confirmar { background: #FFE9C7; color: #8a5200; }
