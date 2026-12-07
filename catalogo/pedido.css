@@ -193,12 +193,13 @@
   width: min(420px, 100%);
   height: 100%;
   height: 100dvh;
-  background: var(--crema);
+  background: #F7EDD9;
   color: var(--navy);
   box-shadow: -16px 0 40px color-mix(in srgb, #000 28%, transparent);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  isolation: isolate;
 }
 .pedido-panel[hidden] { display: none; }
 .pedido-panel-head {
@@ -208,7 +209,7 @@
   gap: 0.75rem;
   padding: 1rem 1.15rem 0.85rem;
   border-bottom: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
-  background: var(--crema);
+  background: #F7EDD9;
   flex: none;
   position: sticky;
   top: 0;
@@ -238,7 +239,8 @@
 .pedido-panel-body {
   flex: 1;
   overflow: auto;
-  padding: 0.9rem 1.15rem 1.4rem;
+  padding: 0.9rem 1.15rem calc(1.8rem + env(safe-area-inset-bottom, 0px));
+  background: #F7EDD9;
   -webkit-overflow-scrolling: touch;
 }
 .pedido-vacio {
@@ -474,4 +476,36 @@ body.pedido-open .pedido-fab { visibility: hidden; pointer-events: none; }
   }
   .pedido-item { grid-template-columns: 56px 1fr auto; }
   .pedido-item img { width: 56px; height: 56px; }
+}
+
+
+/* Cierre v5: crema continuo en el interior del panel.
+   El gris/azul oscuro queda solo en .pedido-backdrop (página de detrás). */
+.pedido-panel,
+.pedido-panel-head,
+.pedido-panel-body,
+.pedido-lista,
+.pedido-form,
+.pedido-vacio,
+.pedido-vaciar {
+  background-color: #F7EDD9;
+}
+.pedido-resumen {
+  background: #F3E6CB;
+}
+.pedido-item,
+.pedido-tipo,
+.pedido-form input[type="text"],
+.pedido-form input[type="tel"],
+.pedido-form textarea {
+  background-color: #fff;
+}
+.pedido-tipo:has(input:checked) {
+  background: color-mix(in srgb, var(--naranja) 16%, #F7EDD9);
+}
+.pedido-form .btn-wa,
+#pedido-enviar {
+  flex: none;
+  position: relative;
+  z-index: 1;
 }
